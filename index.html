@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="경상북도교육청 감사관실 김지혜 주무관의 개인 홈페이지">
+<title>김지혜 주무관</title>
+<script>
+/* 화면이 깜빡이지 않도록 저장된 화면 모드를 먼저 적용 */
+(function(){var t=null;try{t=localStorage.getItem('jh-theme')}catch(e){}
+if(!t)t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+document.documentElement.setAttribute('data-theme',t)})();
+</script>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* ───── 디자인 토큰 (1rem = 10px) ───── */
+:root{
+  --canvas:#f2f0eb; --ceramic:#edebe9; --card:#ffffff; --section:#ffffff;
+  --brand:#006241; --cta:#00754A; --cta-text:#ffffff; --link:#00754A;
+  --house:#1E3932; --uplift:#2b5148; --mint:#d4e9e2; --on-mint:#1E3932;
+  --text:rgba(0,0,0,.87); --soft:rgba(0,0,0,.62); --line:#e2dfd8; --field:#7f8884;
+  --on-dark:#ffffff; --on-dark-soft:rgba(255,255,255,.74);
+  --red:#c82014; --red-tint:hsl(4 82% 43% / 5%);
+  --card-shadow:0 0 .5px rgba(0,0,0,.14),0 1px 1px rgba(0,0,0,.24);
+  --nav-shadow:0 1px 3px rgba(0,0,0,.1),0 2px 2px rgba(0,0,0,.06),0 0 2px rgba(0,0,0,.07);
+  --s1:.4rem;--s2:.8rem;--s3:1.6rem;--s4:2.4rem;--s5:3.2rem;--s6:4rem;--s7:4.8rem;--s8:5.6rem;--s9:6.4rem;
+  --gutter:1.6rem; --nav:6.4rem;
+  color-scheme:light;
+}
+[data-theme=dark]{
+  --canvas:#11201c; --ceramic:#0d1916; --card:#1c302a; --section:#162822;
+  --brand:#a5d8c5; --cta:#00754A; --link:#8ed3ba;
+  --house:#0a1512; --uplift:#2b5148; --mint:#2b5148; --on-mint:#e4f3ed;
+  --text:rgba(255,255,255,.9); --soft:rgba(255,255,255,.7); --line:#2f463f; --field:#7d948c;
+  --red:#ff9c91; --red-tint:hsl(4 82% 70% / 10%);
+  --card-shadow:0 0 .5px rgba(0,0,0,.5),0 1px 1px rgba(0,0,0,.4);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{font-size:62.5%;scroll-padding-top:calc(var(--nav) + 1.6rem);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--canvas);color:var(--text);
+  font:400 1.6rem/1.6 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",sans-serif;
+  letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+h1{font-size:2.4rem;line-height:1.5;font-weight:600;color:var(--brand)}
+h2{font-size:2.4rem;line-height:1.5;font-weight:400}
+h3{font-size:1.9rem;line-height:1.45;font-weight:600}
+h1:focus{outline:none}
+a{color:var(--link)}
+button,input,select,textarea{font:inherit;letter-spacing:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.band :focus-visible,.foot :focus-visible{outline-color:#fff}
+.wrap{max-width:120rem;margin:0 auto;padding-inline:var(--gutter)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:1.6rem;top:-10rem;z-index:50;background:var(--cta);color:#fff;padding:1.2rem 2.4rem;border-radius:50px}
+.skip:focus{top:1.2rem}
+.soft{color:var(--soft)} .small{font-size:1.4rem}
+.num{font-variant-numeric:tabular-nums}
+
+/* ───── 버튼 ───── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.8rem;min-height:4.4rem;padding:.7rem 2rem;
+  border:1px solid var(--cta);border-radius:50px;background:var(--cta);color:var(--cta-text);
+  font-weight:600;line-height:1.2;text-decoration:none;white-space:nowrap;transition:all .2s ease}
+.btn:active,.icon:active,.fab:active,.chip:active{transform:scale(.95)}
+.btn:hover{background:#006241;border-color:#006241}
+.btn.line{background:transparent;color:var(--link);border-color:var(--link)}
+.btn.line:hover{background:var(--mint);color:var(--on-mint)}
+.btn.invert{background:#fff;border-color:#fff;color:#00754A}
+.btn.invert:hover{background:#d4e9e2;border-color:#d4e9e2}
+.btn.ghost{background:transparent;border-color:#fff;color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.btn.danger{background:transparent;color:var(--red);border-color:var(--red)}
+.btn.danger:hover{background:var(--red-tint)}
+.icon{display:inline-grid;place-items:center;width:4.4rem;height:4.4rem;flex:none;border:0;border-radius:50%;background:transparent;transition:all .2s ease}
+.icon:hover{background:var(--mint);color:var(--on-mint)}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.row{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+.chip{min-height:4.4rem;padding:.4rem 1.6rem;border:1px solid var(--field);border-radius:50px;background:transparent;font-size:1.5rem;transition:all .2s ease}
+.chip:hover{border-color:var(--link)}
+.chip[aria-pressed=true]{background:var(--cta);border-color:var(--cta);color:#fff;font-weight:600}
+.badge{display:inline-block;padding:.2rem 1rem;border-radius:50px;background:var(--mint);color:var(--on-mint);font-size:1.3rem;font-weight:600;white-space:nowrap}
+.badge.sample{background:transparent;box-shadow:inset 0 0 0 1px var(--field);color:var(--soft);font-weight:400}
+
+/* ───── 상단 메뉴 ───── */
+.nav{position:sticky;top:0;z-index:20;background:var(--card);box-shadow:var(--nav-shadow)}
+.nav .wrap{height:var(--nav);display:flex;align-items:center;gap:var(--s3)}
+.logo{margin-right:auto;text-decoration:none;color:var(--text);line-height:1.3}
+.logo b{display:block;color:var(--brand);font-size:1.8rem;font-weight:700}
+.logo span{font-size:1.3rem;color:var(--soft)}
+.menu a{display:flex;align-items:center;min-height:4.4rem;padding:0 1.4rem;color:var(--text);text-decoration:none;font-weight:600;border-radius:50px}
+.menu a:hover{color:var(--link)}
+.menu a[aria-current=page]{background:var(--mint);color:var(--on-mint)}
+.menu ul{display:flex}
+@media(max-width:767px){
+  .menu{display:none;position:absolute;inset:100% 0 auto;background:var(--card);box-shadow:var(--nav-shadow);padding:.8rem var(--gutter) 1.6rem}
+  .menu.open{display:block}.menu ul{display:block}
+  .menu a{min-height:5.2rem;font-size:1.8rem}
+}
+@media(min-width:768px){.burger{display:none}}
+
+/* ───── 홈 ───── */
+.hero{padding-block:var(--s6) var(--s7);display:grid;gap:var(--s5)}
+.hero h1{font-size:clamp(3.2rem,7.2vw,5.8rem);line-height:1.22;font-weight:600;text-wrap:balance}
+.hero .lead{font-size:1.9rem;line-height:1.7;margin:var(--s3) 0 var(--s4);max-width:46rem}
+.card{background:var(--card);border-radius:12px;box-shadow:var(--card-shadow);padding:var(--s4)}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:.8rem}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;gap:.2rem}
+.cal>span{font-size:1.3rem;color:var(--soft);padding:.4rem 0}
+.cal button{position:relative;aspect-ratio:1;max-height:5rem;min-height:3.6rem;width:100%;border:0;border-radius:50%;background:transparent;font-variant-numeric:tabular-nums;justify-self:center;max-width:5rem}
+.cal button:hover{box-shadow:inset 0 0 0 1px var(--link)}
+.cal button.has{background:var(--mint);color:var(--on-mint);font-weight:700}
+.cal button[aria-current=date]{box-shadow:inset 0 0 0 2px var(--link)}
+.doors{display:grid;gap:var(--s3)}
+.door{display:flex;flex-direction:column;text-decoration:none;color:var(--text);transition:all .2s ease}
+.door h2{font-size:1.9rem;font-weight:600;color:var(--brand)}
+.door p{color:var(--soft);font-size:1.5rem;margin:.4rem 0 var(--s3)}
+.door .count{margin-top:auto;font-weight:600;color:var(--link)}
+.door:hover h2{text-decoration:underline;text-underline-offset:4px}
+.band{background:var(--house);color:var(--on-dark);margin-top:var(--s8)}
+.band .wrap{padding-block:var(--s7);display:grid;gap:var(--s5)}
+.band h2{font-weight:600;font-size:2.8rem;line-height:1.35}
+.band p{color:var(--on-dark-soft)}
+.band li a{display:block;padding:1.6rem 0;color:#fff;text-decoration:none;border-top:1px solid rgba(255,255,255,.22)}
+.band li:last-child a{border-bottom:1px solid rgba(255,255,255,.22)}
+.band li b{display:block;font-size:1.9rem;font-weight:600}
+.band li a:hover b{text-decoration:underline;text-underline-offset:4px}
+.band li span{color:var(--on-dark-soft);font-size:1.5rem}
+.recent{display:grid;gap:var(--s6);padding-block:var(--s8)}
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);margin-bottom:var(--s3)}
+
+/* ───── 하위 페이지 ───── */
+.page{padding-block:var(--s6) var(--s9);min-height:60vh}
+.page-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:var(--s3);margin-bottom:var(--s4)}
+.page-head p{color:var(--soft);max-width:62rem}
+.tools{display:grid;gap:var(--s3);margin-bottom:var(--s4)}
+.search{max-width:42rem;width:100%}
+label,.lab{display:block;font-size:1.4rem;font-weight:600;margin-bottom:.4rem}
+input:not([type=checkbox]):not([type=file]),select,textarea{width:100%;min-height:4.8rem;padding:1.1rem 1.2rem;background:var(--card);border:1px solid var(--field);border-radius:4px;font-size:1.6rem}
+textarea{min-height:11rem;resize:vertical;line-height:1.7}
+input:focus,select:focus,textarea:focus{border-color:var(--link)}
+[aria-invalid=true]{border-color:var(--red)!important;background:var(--red-tint)!important}
+.err{color:var(--red);font-size:1.4rem;margin-top:.4rem}
+.board{background:var(--card);border-radius:12px;box-shadow:var(--card-shadow);overflow:hidden}
+.board a{display:grid;gap:.2rem 1.6rem;padding:1.6rem var(--s3);text-decoration:none;color:var(--text)}
+.board li+li a{border-top:1px solid var(--line)}
+.board a:hover{background:var(--canvas)}
+.board a:focus-visible{outline-offset:-3px}
+.board .t{font-weight:600;font-size:1.7rem}
+.board .m{display:flex;gap:.8rem;align-items:center;color:var(--soft);font-size:1.4rem}
+.empty{padding:var(--s7) var(--s4);text-align:center;color:var(--soft)}
+.empty .btn{margin-top:var(--s3)}
+.pager{display:flex;justify-content:center;gap:.4rem;margin-top:var(--s4)}
+.pager .chip{min-width:4.4rem;padding:.4rem}
+.grid{display:grid;gap:var(--s3)}
+.case{display:flex;flex-direction:column;gap:.8rem;text-decoration:none;color:var(--text)}
+.case:hover h2{text-decoration:underline;text-underline-offset:4px}
+.case h2,.idea h2{font-size:1.9rem;font-weight:600;line-height:1.45}
+.case p{color:var(--soft);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.idea{display:flex;flex-direction:column;gap:.8rem}
+.idea p{white-space:pre-wrap}
+.idea .top{display:flex;justify-content:space-between;align-items:center;margin:-.8rem -.8rem 0 0}
+.idea .end{margin-top:auto;padding-top:.8rem;display:flex;justify-content:space-between;align-items:center;gap:.8rem}
+.idea select{width:auto;min-height:4.4rem;padding:.6rem 1rem}
+.star[aria-pressed=true]{color:var(--link)}.star[aria-pressed=true] svg{fill:currentColor}
+.article{max-width:76rem;padding:var(--s4)}
+.article h1{margin:.8rem 0}
+.article .body{white-space:pre-wrap;line-height:1.8;margin:var(--s4) 0 var(--s5)}
+.parts{margin:var(--s4) 0 var(--s5);display:grid;gap:var(--s4)}
+.parts dt{font-weight:600;color:var(--brand);margin-bottom:.4rem}
+.parts dd{white-space:pre-wrap;line-height:1.75}
+.parts .prevent{background:var(--mint);color:var(--on-mint);border-radius:12px;padding:var(--s3)}
+.parts .prevent dt{color:inherit}
+.back{display:inline-flex;align-items:center;min-height:4.4rem;font-weight:600;text-decoration:none;margin-bottom:.8rem}
+.back:hover{text-decoration:underline}
+
+/* ───── 규정 ───── */
+.tabs{display:flex;gap:.8rem;overflow-x:auto;padding:.6rem;margin:0 -.6rem var(--s4)}
+.tabs button{flex:none}
+.tabs [aria-selected=true]{background:var(--cta);border-color:var(--cta);color:#fff;font-weight:600}
+.rule{display:grid;gap:var(--s5)}
+.rule .lead{font-size:1.9rem;line-height:1.7}
+.rule section>h3{margin-bottom:var(--s3);color:var(--brand)}
+.facts{background:var(--card);border-radius:12px;box-shadow:var(--card-shadow);padding:.8rem var(--s4)}
+.facts>div{padding:1.6rem 0;display:grid;gap:.2rem 2.4rem}
+.facts>div+div{border-top:1px solid var(--line)}
+.facts dt{font-weight:600}
+.steps{counter-reset:s;display:grid;gap:var(--s4)}
+.steps li{counter-increment:s;display:grid;grid-template-columns:4rem 1fr;gap:1.6rem}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:4rem;height:4rem;border-radius:50%;background:var(--mint);color:var(--on-mint);font-weight:700}
+.steps b{font-weight:600}
+.note{background:var(--mint);color:var(--on-mint);border-radius:12px;padding:var(--s3) var(--s4)}
+details{background:var(--card);border-radius:12px;box-shadow:var(--card-shadow)}
+details+details{margin-top:.8rem}
+summary{cursor:pointer;padding:1.6rem var(--s4);font-weight:600;border-radius:12px;list-style:none;display:flex;justify-content:space-between;gap:1.6rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:.9rem;height:.9rem;border:solid var(--link);border-width:0 2px 2px 0;transform:rotate(45deg);margin-top:.6rem;transition:transform .3s cubic-bezier(.25,.46,.45,.94)}
+details[open] summary::after{transform:rotate(225deg);margin-top:1rem}
+details p{padding:0 var(--s4) var(--s4)}
+.src li{padding:.4rem 0}
+
+/* ───── 푸터·떠 있는 버튼·대화상자 ───── */
+.foot{background:#1E3932;color:#fff}
+[data-theme=dark] .foot{background:var(--house)}
+.foot .wrap{padding-block:var(--s7) calc(var(--s9) + 4rem);display:grid;gap:var(--s5)}
+.foot p,.foot li a{color:var(--on-dark-soft)}
+.foot h2{font-size:1.9rem;font-weight:600;margin-bottom:.8rem}
+.foot li a{display:inline-flex;align-items:center;min-height:4.4rem;text-decoration:none}
+.foot li a:hover{color:#fff;text-decoration:underline}
+.foot .row{margin-top:var(--s3)}
+.fab{position:fixed;right:1.6rem;bottom:1.6rem;z-index:15;width:5.6rem;height:5.6rem;display:grid;place-items:center;border:0;border-radius:50%;background:#00754A;color:#fff;
+  box-shadow:0 0 6px rgba(0,0,0,.24),0 8px 12px rgba(0,0,0,.14);transition:all .2s ease}
+.fab:active{box-shadow:0 0 6px rgba(0,0,0,.24),0 8px 12px rgba(0,0,0,0)}
+.fab:focus-visible{outline-color:var(--text)}
+dialog{border:0;border-radius:12px;padding:0;background:var(--card);color:var(--text);width:min(64rem,calc(100vw - 3.2rem));max-height:calc(100dvh - 3.2rem);box-shadow:0 0 6px rgba(0,0,0,.24),0 8px 12px rgba(0,0,0,.14)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog form,.ask{padding:var(--s4)}
+#ask{width:min(44rem,calc(100vw - 3.2rem))}
+.dlg-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--s3)}
+dialog h2{font-weight:600;color:var(--brand)}
+.fields{display:grid;gap:var(--s3)}
+.end-row{display:flex;justify-content:flex-end;gap:.8rem;margin-top:var(--s4);flex-wrap:wrap}
+.check{display:flex;align-items:center;gap:1rem;min-height:4.4rem;margin:0;font-size:1.6rem;font-weight:400}
+.check input{width:2rem;height:2rem;accent-color:#00754A}
+.toast{position:fixed;left:50%;bottom:2.4rem;transform:translateX(-50%);z-index:40;background:#1E3932;color:#fff;padding:1.2rem 2.4rem;border-radius:50px;box-shadow:0 0 6px rgba(0,0,0,.24),0 8px 12px rgba(0,0,0,.14);max-width:calc(100vw - 16rem)}
+.toast:empty{display:none}
+.warn{background:var(--mint);color:var(--on-mint);text-align:center;padding:1rem var(--gutter);font-size:1.4rem}
+
+/* ───── 반응형 ───── */
+@media(max-width:479px){.card,.article{padding:var(--s3)}.hero,.grid,.recent{grid-template-columns:minmax(0,1fr)}.foot .btn{width:100%}}
+@media(min-width:480px){:root{--nav:7.2rem}.two{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}.doors{grid-template-columns:1fr 1fr}}
+@media(min-width:768px){
+  :root{--nav:8.3rem;--gutter:2.4rem}
+  .tools{grid-template-columns:1fr auto;align-items:end}.tools .chips{grid-column:1/-1}
+  .board a{grid-template-columns:1fr auto;align-items:center;padding:1.8rem var(--s4)}
+  .grid{grid-template-columns:1fr 1fr}
+  .facts>div{grid-template-columns:18rem 1fr}
+  .article{padding:var(--s6)}
+  .foot .wrap{grid-template-columns:1.4fr 1fr 1.6fr}
+  .band .wrap{grid-template-columns:2fr 3fr;gap:var(--s7);padding-block:var(--s9)}
+  .fab{right:2.4rem;bottom:2.4rem}
+}
+@media(min-width:1024px){
+  :root{--nav:9.9rem;--gutter:4rem}
+  .logo b{font-size:2rem}
+  .hero{grid-template-columns:3fr 2fr;gap:var(--s9);align-items:center;padding-block:var(--s9)}
+  .doors{grid-template-columns:repeat(4,1fr)}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .recent{grid-template-columns:3fr 2fr}
+  .rule.has-side{grid-template-columns:minmax(0,1fr) 32rem;align-items:start;gap:var(--s6)}
+  .rule .main{display:grid;gap:var(--s6)}
+}
+.rule .main,.rule .side{display:grid;gap:var(--s5);min-width:0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+@media print{.nav,.fab,.foot,.toast,.tools,.pager,.end-row{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" id="skip">본문으로 건너뛰기</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#/"><b>김지혜 주무관</b><span>경상북도교육청 감사관실</span></a>
+    <nav class="menu" id="menu" aria-label="주 메뉴"><ul>
+      <li><a href="#/" data-nav="home">홈</a></li>
+      <li><a href="#/diary" data-nav="diary">하루기록</a></li>
+      <li><a href="#/cases" data-nav="cases">감사 사례집</a></li>
+      <li><a href="#/rules" data-nav="rules">감사 규정</a></li>
+      <li><a href="#/ideas" data-nav="ideas">아이디어</a></li>
+    </ul></nav>
+    <button class="icon" data-act="theme" id="themeBtn" aria-label="다크모드"></button>
+    <button class="icon burger" data-act="menu" id="burger" aria-label="메뉴" aria-expanded="false" aria-controls="menu"><svg width="24" height="24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  </div>
+</header>
+<div class="warn" id="warn" role="alert" hidden></div>
+<main id="main" tabindex="-1"></main>
+<footer class="foot"><div class="wrap">
+  <div><h2>김지혜 주무관</h2><p>업무와 배움을 정리하는 개인 홈페이지입니다. 경상북도교육청의 공식 홈페이지나 공식 견해가 아닙니다.</p></div>
+  <nav aria-label="바로가기"><h2>바로가기</h2><ul>
+    <li><a href="https://www.gbe.kr" target="_blank" rel="noopener">경상북도교육청<span class="sr"> (새 창)</span></a></li>
+    <li><a href="https://www.law.go.kr" target="_blank" rel="noopener">국가법령정보센터<span class="sr"> (새 창)</span></a></li>
+    <li><a href="https://www.bai.go.kr" target="_blank" rel="noopener">감사원<span class="sr"> (새 창)</span></a></li>
+  </ul></nav>
+  <div><h2>백업과 복원</h2><p>글은 지금 쓰는 브라우저에만 저장됩니다. 가끔 백업 파일을 받아 두고, 다른 PC에서는 그 파일로 복원하세요.</p>
+    <div class="row"><button class="btn invert" data-act="export">백업 파일 받기</button><button class="btn ghost" data-act="import">복원하기</button><button class="btn ghost" data-act="clearSamples" id="clearBtn">예시 글 지우기</button></div>
+    <input type="file" id="file" accept=".json,application/json" hidden aria-label="백업 파일 선택"></div>
+</div></footer>
+<button class="fab" data-act="new" id="fab" aria-label="새 글 쓰기"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.500 4.500a2.100 2.100 0 0 1 3 3L8 19l-4 1zM14.500 6.500l3 3"/></svg></button>
+<dialog id="editor" aria-labelledby="edTitle"><form id="form" novalidate></form></dialog>
+<dialog id="ask" aria-labelledby="askT" aria-describedby="askP"><div class="ask"><h2 id="askT"></h2><p id="askP"></p><div class="end-row"><button class="btn line" id="askNo">취소</button><button class="btn" id="askYes"></button></div></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const dot=s=>esc(String(s).replaceAll('-','. '));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const KEY='jh-home-v1';
+
+/* ───── 선택 항목 ───── */
+const DIARY_CATS=['업무','배움','생각','일상'];
+const FIELDS=['인사·복무','회계·계약','급여','시설','학사','기타'];
+const STATUS=['구상','검토','실행'];
+const KINDS={
+  diary:{name:'하루기록',page:'diary'},
+  cases:{name:'감사 사례',page:'cases'},
+  ideas:{name:'아이디어',page:'ideas'}
+};
+
+/* ───── 처음 보여 줄 예시 글 (모두 가상) ───── */
+function seed(){
+  const t=iso(new Date());
+  return {diary:[
+    {id:'d1',date:t,cat:'일상',title:'하루기록 사용법',body:'오른쪽 아래 초록 버튼을 누르면 새 글을 쓸 수 있습니다.\n\n홈 화면 달력에서 날짜를 누르면 그날의 기록을 모아 봅니다. 기록이 있는 날은 색으로 표시됩니다.\n\n예시 글은 화면 맨 아래 "예시 글 지우기"로 한 번에 지울 수 있습니다.',sample:true},
+    {id:'d2',date:t,cat:'배움',title:'짧게라도 남기기 좋은 세 가지 질문',body:'1. 오늘 새로 알게 된 규정이나 절차는 무엇인가?\n2. 판단이 어려웠던 일은 무엇이고, 무엇을 근거로 결정했나?\n3. 다음에 같은 일을 만나면 무엇을 먼저 확인할까?',sample:true}
+  ],cases:[
+    {id:'c1',title:'같은 시기의 비슷한 공사를 나누어 수의계약',field:'회계·계약',finding:'같은 건물의 도색과 보수 공사를 한 달 사이 여러 건으로 나누어 각각 수의계약으로 체결함.',basis:'지방자치단체를 당사자로 하는 계약에 관한 법률 시행령의 수의계약 및 공사 분할계약 금지 관련 조항',action:'주의',prevent:'연초에 공사 수요를 모아 통합 발주할 수 있는지 먼저 검토한다.\n나누어 발주할 사유가 있으면 근거를 결재 문서에 남긴다.',sample:true},
+    {id:'c2',title:'부양가족 변동을 신고하지 않아 가족수당 과다 지급',field:'급여',finding:'부양가족이 요건에서 벗어났는데도 변동 신고가 늦어 가족수당이 계속 지급됨.',basis:'지방공무원 수당 등에 관한 규정의 가족수당 관련 조항',action:'시정(과다 지급분 회수)',prevent:'정기적으로 부양가족 변동 여부를 안내하고 확인한다.\n전입, 휴직, 복직 때 신고서를 다시 확인한다.',sample:true},
+    {id:'c3',title:'초과근무 확인 없이 시간외근무수당 지급',field:'인사·복무',finding:'사전 명령과 실제 근무 기록이 맞지 않는데도 확인 없이 수당을 지급함.',basis:'지방공무원 수당 등에 관한 규정의 시간외근무수당 관련 조항, 기관 복무 지침',action:'시정(회수), 주의',prevent:'월 마감 전에 근무 명령과 출퇴근 기록을 대조한다.\n불일치 건은 소명을 받은 뒤 지급한다.',sample:true},
+    {id:'c4',title:'하자담보책임기간 중 하자검사 누락',field:'시설',finding:'준공된 시설공사의 하자담보책임기간에 정기 하자검사를 하지 않고, 만료 전 최종 검사도 빠뜨림.',basis:'지방자치단체를 당사자로 하는 계약에 관한 법령의 하자검사 관련 조항',action:'주의',prevent:'준공할 때 하자만료일과 검사 예정일을 관리대장과 일정에 함께 등록한다.\n담당자가 바뀔 때 인계 목록에 넣는다.',sample:true},
+    {id:'c5',title:'학교생활기록부 정정 증빙자료 미비',field:'학사',finding:'학교생활기록부를 정정하면서 객관적인 증빙자료를 갖추지 않고 정정대장 기재도 일부 빠뜨림.',basis:'학교생활기록 작성 및 관리지침(교육부훈령)',action:'주의',prevent:'정정 전에 증빙자료, 심의 절차, 정정대장 기재를 점검표로 확인한다.',sample:true}
+  ],ideas:[
+    {id:'i1',title:'신규 담당자용 계약 자가점검표',body:'자주 틀리는 항목만 한 장으로 추려서 결재 전에 확인하게 하기',tags:['계약','예방'],status:'검토',star:true,sample:true},
+    {id:'i2',title:'이달의 감사 사례 카드',body:'매월 한 건씩, 지적 내용보다 예방 방법을 크게 보여 주기',tags:['홍보','사례'],status:'구상',star:false,sample:true},
+    {id:'i3',title:'일상감사 의뢰 전 확인 목록',body:'빠뜨리기 쉬운 서류를 의뢰 부서가 먼저 확인할 수 있게 정리',tags:['일상감사'],status:'구상',star:false,sample:true}
+  ],memos:{}};
+}
+
+/* ───── 규정 자료 (2026. 12. 30. 공개 자료 확인) ───── */
+const LAW='https://www.law.go.kr/LSW//ordinInfoP.do?ordinSeq=1921571&chrClsCd=010202';
+const RULES=[
+ {id:'ansim',name:'감사안심제',desc:'학교 계약 업무의 부담을 덜고 실수를 미리 막는 예방 감사',
+  lead:'학교에서 되풀이되는 실수와 행정 오류를 미리 막고, 계약 업무의 부담을 덜기 위해 경북교육청이 2025년에 시범 운영을 시작한 예방 중심 감사입니다.',
+  facts:[['시작','2025년 시범 운영'],['시범 대상','모두 11건\n시설공사 사전컨설팅 6건, 일상감사 사후 점검 5건'],['기대 효과','학교 행정의 전문성과 자율성을 함께 높이는 것'],['최근 동향','2026년 12월 17일 감사자문위원회에서 확대 운영과 내실화 방안을 논의']],
+  note:'신청 방법, 대상 금액, 처리 기한은 공개 자료에서 확인하지 못했습니다. 내부 운영 계획을 확인한 뒤 아래 메모에 채워 주세요.',
+  faq:[['감사안심제와 일상감사는 어떻게 다른가요?','일상감사는 훈령에 따라 최종 결재 전에 받는 감사입니다. 감사안심제의 시범 운영은 시설공사 사전컨설팅과, 일상감사를 마친 건의 사후 점검으로 구성되었습니다.']],
+  src:[['뉴스웍스, 감사안심제 시범 운영(2025. 5.)','https://www.newsworks.co.kr/news/articleView.html?idxno=795200'],['뉴스경북, 감사자문위원회 정기회의(2026. 12.)','https://www.newsgb.co.kr/news/article.html?no=86159']]},
+ {id:'ilsang',name:'일상감사',desc:'최종 결재 전에 적법성과 타당성을 점검하는 감사',
+  lead:'주요 업무를 집행하기 전, 최종 결재에 앞서 감사부서가 적법성과 타당성을 미리 살피는 예방 감사입니다.',
+  facts:[['근거','공공감사에 관한 법률 제22조, 같은 법 시행령 제13조\n경상북도 교육ㆍ학예에 관한 일상감사 규정'],['대상 기관','본청 각 부서, 직속기관, 교육지원청과 소속기관, 공·사립 각급학교(사립유치원 제외)'],['대상 업무','규정 별표 1에서 정한 업무'],['금액 기준\n(2021년 개정 보도)','종합공사 추정가격 10억 원 이상\n기타공사 5억 원 이상\n물품 제조·구매 1억 원 이상\n교당 전출금 1억 원 이상'],['학교 시설사업','추정가격 2천만 원을 넘고 기술직 공무원이나 건축사의 설계도서 검토를 받지 않은 사업은 별표 1에 없어도 대상']],
+  steps:[['의뢰','최종 결재 전에 일상감사 의뢰서와 예산 자료, 결재안을 감사부서에 냅니다.'],['검토','서면 검토가 원칙이고, 필요하면 현장을 확인합니다.'],['의견 통보','접수 후 7일 안에 의견을 받습니다. 토요일과 공휴일은 빼고 세며, 협의하면 7일까지 연장됩니다.'],['재검토 요청','의견에 이의가 있으면 통보받은 날부터 7일 안에 요청합니다.'],['결재와 조치 보고','의견서를 붙여 최종 결재를 받고, 14일 안에 조치 결과를 알립니다. "적정" 의견이면 보고하지 않아도 됩니다.']],
+  note:'2024년 4월 18일 시행본을 정리한 내용입니다. 2025년 12월 29일에 개정된 이력이 있으니, 금액 기준과 기한은 현행 규정과 별표 1에서 다시 확인하세요.',
+  faq:[['일상감사를 받으면 자체감사에서 면책되나요?','아닙니다. 일상감사를 거쳤어도 자체감사를 거부할 수 없고, 위법·부당한 사항이 지적되면 면책되지 않습니다. 다만 이미 확인된 범위는 자체감사를 생략할 수 있습니다.'],['의견을 받기 전에 먼저 집행해도 되나요?','안 됩니다. 의뢰한 업무는 의견서를 받은 뒤에 진행합니다.'],['재해 복구처럼 급한 일도 받아야 하나요?','재해 등으로 긴급한 업무는 제외 대상에 들어 있습니다. 해당하는지는 감사부서와 먼저 확인하세요.']],
+  src:[['국가법령정보센터, 일상감사 규정(2024. 4. 18. 시행본)',LAW],['에너지경제신문, 일상감사 규정 개정(2021. 5.)','https://m.ekn.kr/view.php?key=20210531010005716']]},
+ {id:'jayul',name:'자율적 사전 예방',desc:'스스로 점검하는 자율적 내부통제와 학교자율감사',
+  lead:'담당자가 업무 과정의 오류와 위험 요인을 스스로 점검하는 방식입니다. 경북교육청은 2025년 6월 자율적 내부통제를 본격 시행한다고 밝혔고, 학교에서는 학교자율감사를 운영해 왔습니다.',
+  facts:[['상시 모니터링','K-에듀파인의 클린재정으로 회계 업무를 점검하고, 이상 징후는 매월 소명 절차를 거쳐 관리'],['자체 점검','자기진단표로 1년에 2회 이상 점검하고 결과를 기록'],['교육','모든 공직자가 부패방지 교육을 1년에 1회 이상, 2시간 이상 이수'],['추진 일정','2026년까지 활성화, 2027년까지 내실화']],
+  stepsTitle:'학교자율감사 진행 순서',
+  steps:[['자기 점검','업무 담당자가 자율점검표를 작성합니다.'],['교차 점검','작성한 점검표를 동료끼리 바꾸어 확인합니다.'],['외부 자문','외부 자문과 컨설팅으로 마무리합니다.']],
+  note:'학교자율감사 순서는 2021년 보도 기준입니다. 올해 대상 학교와 일정은 해당 연도 계획을 확인하세요.',
+  faq:[['학교자율감사의 목적은 처분인가요?','적발과 처분보다 업무 개선과 잘못된 관행의 시정에 무게를 둡니다. 학교가 감사반을 꾸리고 시기와 방법을 직접 계획합니다.']],
+  src:[['아시아투데이, 자율적 내부통제 시행(2025. 6.)','https://www.asiatoday.co.kr/kn/view.php?key=20250618010009015'],['에너지경제신문, 학교자율감사 실시(2021. 2.)','https://m.ekn.kr/view.php?key=20210224010005058']]},
+ {id:'consult',name:'사전컨설팅·면책',desc:'판단이 어려운 업무의 사전 자문과 적극행정 면책',
+  lead:'규정 해석이 분명하지 않아 추진을 망설이는 업무는 감사부서에 미리 의견을 구할 수 있습니다. 그 의견대로 처리하면 적극행정 면책 판단에 도움이 됩니다.',
+  facts:[['근거','경상북도 교육ㆍ학예에 관한 일상감사 규정 제5조의2'],['신청 대상','일상감사 대상이 아니면서 규제나 법령 해석 때문에 추진이 어려운 업무'],['신청이 거절되는 예','이미 처리한 행위를 검토해 달라는 경우'],['면책 판단 요소','공공의 이익을 위한 일인가\n적극적으로 처리한 결과인가\n고의나 중대한 과실이 없는가']],
+  note:'사적인 이해관계가 있거나 필요한 정보를 충분히 내지 않았다면 면책 추정에서 빠질 수 있습니다. 서울시 안내를 참고한 내용이니, 우리 교육청 기준을 함께 확인하세요.',
+  faq:[['언제 신청해야 하나요?','업무를 시작하기 전에 신청합니다. 이미 끝난 일은 대상이 아닙니다.'],['컨설팅 의견대로 하면 무조건 면책되나요?','무조건은 아닙니다. 기준을 충족한 것으로 보지만, 이해관계나 정보 누락 같은 사정이 있으면 달라질 수 있습니다.']],
+  src:[['국가법령정보센터, 일상감사 규정(2024. 4. 18. 시행본)',LAW],['서울특별시, 사전컨설팅 안내','https://news.seoul.go.kr/gov/?p=537829'],['행정안전부, 적극행정 제도 소개','https://mois.go.kr/frt/sub/a03/systemIntroduce_2/screen.do']]}
+];
+
+/* ───── 저장 ───── */
+let db, storageOK=true;
+function clean(raw){
+  const s=v=>typeof v==='string'?v:(v==null?'':String(v)), A=v=>Array.isArray(v)?v.filter(x=>x&&typeof x==='object'):[];
+  const pick=(v,list,d)=>list.includes(v)?v:d;
+  const memos={}; if(raw.memos&&typeof raw.memos==='object') for(const r of RULES) if(raw.memos[r.id]) memos[r.id]=s(raw.memos[r.id]);
+  return {
+    diary:A(raw.diary).map(x=>({id:s(x.id)||uid(),date:/^\d{4}-\d\d-\d\d$/.test(x.date)?x.date:iso(new Date()),cat:pick(x.cat,DIARY_CATS,'업무'),title:s(x.title),body:s(x.body),sample:!!x.sample})),
+    cases:A(raw.cases).map(x=>({id:s(x.id)||uid(),title:s(x.title),field:pick(x.field,FIELDS,'기타'),finding:s(x.finding),basis:s(x.basis),action:s(x.action),prevent:s(x.prevent),sample:!!x.sample})),
+    ideas:A(raw.ideas).map(x=>({id:s(x.id)||uid(),title:s(x.title),body:s(x.body),tags:(Array.isArray(x.tags)?x.tags:[]).map(s).filter(Boolean),status:pick(x.status,STATUS,'구상'),star:!!x.star,sample:!!x.sample})),
+    memos};
+}
+function load(){
+  let raw=null;
+  try{raw=localStorage.getItem(KEY)}catch(e){storageOK=false}
+  if(raw){try{db=clean(JSON.parse(raw));return}catch(e){try{localStorage.setItem(KEY+'-damaged',raw)}catch(_){}}}
+  db=seed();
+}
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(db));storageOK=true}catch(e){storageOK=false}
+  showWarn();return storageOK;
+}
+function showWarn(){$('#warn').hidden=storageOK;$('#warn').textContent=storageOK?'':'이 브라우저에 글을 저장할 수 없습니다. 창을 닫기 전에 맨 아래에서 백업 파일을 받아 두세요.'}
+
+/* ───── 화면 ───── */
+const st={diary:{q:'',cat:'전체',date:'',page:1},cases:{q:'',field:'전체'},ideas:{q:'',status:'전체',star:false},cal:null};
+const main=$('#main');
+const sampleBadge=x=>x.sample?'<span class="badge sample">예시</span>':'';
+const byDate=()=>db.diary.map((x,i)=>[x,i]).sort((a,b)=>b[0].date.localeCompare(a[0].date)||a[1]-b[1]).map(x=>x[0]);
+const chips=(list,cur,act)=>list.map(c=>`<button class="chip" data-act="${act}" data-v="${esc(c)}" aria-pressed="${c===cur}">${esc(c)}</button>`).join('');
+const boardRow=d=>`<li><a href="#/diary/${encodeURIComponent(d.id)}"><span class="t">${esc(d.title)}</span><span class="m"><span class="badge">${esc(d.cat)}</span>${sampleBadge(d)}<time class="num" datetime="${d.date}">${dot(d.date)}</time></span></a></li>`;
+
+function calHTML(){
+  const c=st.cal||(st.cal=new Date(new Date().getFullYear(),new Date().getMonth(),1));
+  const y=c.getFullYear(),m=c.getMonth(),n=new Date(y,m+1,0).getDate(),today=iso(new Date()),days={};
+  db.diary.forEach(d=>days[d.date]=(days[d.date]||0)+1);
+  let h='';for(let i=1;i<=n;i++){const k=iso(new Date(y,m,i)),v=days[k];
+    h+=`<button data-act="day" data-v="${k}" class="${v?'has':''}" ${k===today?'aria-current="date"':''} ${i===1?`style="grid-column-start:${c.getDay()+1}"`:''} aria-label="${m+1}월 ${i}일, ${v?`기록 ${v}건 보기`:'새 기록 쓰기'}">${i}</button>`}
+  return `<div class="cal-head"><button class="icon" data-act="calPrev" aria-label="이전 달"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2 aria-live="polite" style="font-size:1.9rem;font-weight:600">${y}년 ${m+1}월</h2><button class="icon" data-act="calNext" aria-label="다음 달"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div class="cal">${['일','월','화','수','목','금','토'].map(d=>`<span aria-hidden="true">${d}</span>`).join('')}${h}</div>`;
+}
+function home(){
+  const now=new Date(),recent=byDate().slice(0,4),ideas=[...db.ideas].sort((a,b)=>b.star-a.star).slice(0,4);
+  const door=(p,t,d,c)=>`<a class="card door" href="#/${p}"><h2>${t}</h2><p>${d}</p><span class="count num">${c}</span></a>`;
+  return `<div class="wrap"><section class="hero"><div><p class="soft">${now.getMonth()+1}월 ${now.getDate()}일 ${'일월화수목금토'[now.getDay()]}요일</p>
+    <h1 tabindex="-1">하루를 적고,<br>사례에서 배웁니다</h1><p class="lead">경상북도교육청 감사관실 김지혜 주무관의 업무 기록과 감사 자료를 모아 둔 곳입니다.</p>
+    <div class="row"><button class="btn" data-act="new" data-kind="diary">오늘 기록 쓰기</button><a class="btn line" href="#/cases">감사 사례 보기</a></div></div>
+    <div class="card" id="cal">${calHTML()}</div></section>
+    <div class="doors">${door('diary','나의 하루기록','날짜별로 남기는 업무와 배움',`${db.diary.length}건`)}${door('cases','감사 사례집','분야별 지적 사례와 예방 방법',`${db.cases.length}건`)}${door('rules','감사 관련 규정','감사안심제, 일상감사, 사전 예방',`${RULES.length}개 주제`)}${door('ideas','아이디어 저장소','떠오른 생각을 실행까지',`${db.ideas.length}건`)}</div></div>
+  <section class="band"><div class="wrap"><div><h2>지적보다 예방이 먼저인 감사</h2><p style="margin:1.6rem 0 2.4rem">자주 찾는 제도의 대상과 절차, 근거를 정리했습니다.</p><a class="btn invert" href="#/rules">규정 모두 보기</a></div>
+    <ul>${RULES.map(r=>`<li><a href="#/rules/${r.id}"><b>${r.name}</b><span>${r.desc}</span></a></li>`).join('')}</ul></div></section>
+  <div class="wrap recent"><section><div class="sec-head"><h2>최근 하루기록</h2><a href="#/diary">모두 보기</a></div>${recent.length?`<ul class="board">${recent.map(boardRow).join('')}</ul>`:`<div class="board empty"><p>아직 기록이 없습니다.</p><button class="btn" data-act="new" data-kind="diary">첫 기록 쓰기</button></div>`}</section>
+  <section><div class="sec-head"><h2>아이디어</h2><a href="#/ideas">모두 보기</a></div>${ideas.length?`<ul class="board">${ideas.map(i=>`<li><a href="#/ideas"><span class="t">${esc(i.title)}</span><span class="m"><span class="badge">${esc(i.status)}</span></span></a></li>`).join('')}</ul>`:`<div class="board empty"><p>아직 아이디어가 없습니다.</p><button class="btn" data-act="new" data-kind="ideas">아이디어 적기</button></div>`}</section></div>`;
+}
+const pageHead=(t,p,kind,label)=>`<div class="page-head"><div><h1 tabindex="-1">${t}</h1><p>${p}</p></div>${kind?`<button class="btn" data-act="new" data-kind="${kind}">${label}</button>`:''}</div>`;
+const searchBox=(k,l)=>`<div class="search"><label for="q">${l}</label><input id="q" type="search" data-search="${k}" value="${esc(st[k].q)}" autocomplete="off"></div>`;
+
+function diary(){return `<div class="wrap page">${pageHead('나의 하루기록','그날의 업무와 배운 점을 날짜순으로 모읍니다.','diary','새 기록 쓰기')}
+  <div class="tools">${searchBox('diary','제목과 내용에서 찾기')}<div class="row chips" role="group" aria-label="분류" id="chips">${chips(['전체',...DIARY_CATS],st.diary.cat,'dCat')}</div></div><div id="list">${diaryList()}</div></div>`}
+function diaryList(){
+  const s=st.diary,q=s.q.trim().toLowerCase();
+  const all=byDate().filter(d=>(s.cat==='전체'||d.cat===s.cat)&&(!s.date||d.date===s.date)&&(!q||(d.title+d.body).toLowerCase().includes(q)));
+  const pages=Math.max(1,Math.ceil(all.length/10));s.page=Math.min(s.page,pages);
+  const dateTag=s.date?`<div class="row" style="margin-bottom:1.6rem"><p>${dot(s.date)} 기록만 보는 중</p><button class="btn line" data-act="clearDate">전체 날짜 보기</button></div>`:'';
+  if(!all.length)return dateTag+`<div class="board empty"><p>${db.diary.length?'조건에 맞는 기록이 없습니다.':'아직 기록이 없습니다.'}</p></div>`;
+  return dateTag+`<p class="soft small num" style="margin-bottom:.8rem" role="status">${all.length}건</p><ul class="board">${all.slice((s.page-1)*10,s.page*10).map(boardRow).join('')}</ul>`+
+   (pages>1?`<nav class="pager" aria-label="페이지">${Array.from({length:pages},(_,i)=>`<button class="chip" data-act="pg" data-v="${i+1}" ${i+1===s.page?'aria-current="page" aria-pressed="true"':''} aria-label="${i+1}페이지">${i+1}</button>`).join('')}</nav>`:'');
+}
+const itemActs=(k,id)=>`<div class="row"><button class="btn line" data-act="edit" data-kind="${k}" data-id="${esc(id)}">수정</button><button class="btn danger" data-act="del" data-kind="${k}" data-id="${esc(id)}">삭제</button></div>`;
+const missing=p=>`<div class="wrap page"><h1 tabindex="-1">글을 찾을 수 없습니다</h1><p>삭제되었거나 다른 브라우저에 저장된 글입니다.</p><a class="back" href="#/${p}">목록으로</a></div>`;
+function diaryOne(id){const d=db.diary.find(x=>x.id===id);if(!d)return missing('diary');
+  return `<div class="wrap page"><a class="back" href="#/diary">‹ 하루기록 목록</a><article class="card article"><div class="row"><span class="badge">${esc(d.cat)}</span>${sampleBadge(d)}<time class="soft num" datetime="${d.date}">${dot(d.date)}</time></div><h1 tabindex="-1">${esc(d.title)}</h1><div class="body">${esc(d.body)}</div>${itemActs('diary',d.id)}</article></div>`}
+
+function cases(){return `<div class="wrap page">${pageHead('감사 사례집','무엇이 문제였는지보다 어떻게 막을 수 있는지를 먼저 봅니다. "예시" 표시가 있는 글은 실제 사건이 아닌 가상 사례입니다.','cases','사례 추가')}
+  <div class="tools">${searchBox('cases','사례에서 찾기')}<div class="row chips" role="group" aria-label="분야" id="chips">${chips(['전체',...FIELDS],st.cases.field,'cField')}</div></div><div id="list">${casesList()}</div></div>`}
+function casesList(){const s=st.cases,q=s.q.trim().toLowerCase();
+  const all=db.cases.filter(c=>(s.field==='전체'||c.field===s.field)&&(!q||[c.title,c.finding,c.basis,c.action,c.prevent].join(' ').toLowerCase().includes(q)));
+  if(!all.length)return `<div class="board empty"><p>${db.cases.length?'조건에 맞는 사례가 없습니다.':'아직 사례가 없습니다.'}</p></div>`;
+  return `<p class="soft small num" style="margin-bottom:.8rem" role="status">${all.length}건</p><div class="grid">${all.map(c=>`<a class="card case" href="#/cases/${encodeURIComponent(c.id)}"><span class="row"><span class="badge">${esc(c.field)}</span>${sampleBadge(c)}</span><h2>${esc(c.title)}</h2><p>${esc(c.finding)}</p></a>`).join('')}</div>`}
+function caseOne(id){const c=db.cases.find(x=>x.id===id);if(!c)return missing('cases');
+  const part=(t,v,k='')=>v?`<div class="${k}"><dt>${t}</dt><dd>${esc(v)}</dd></div>`:'';
+  return `<div class="wrap page"><a class="back" href="#/cases">‹ 사례집 목록</a><article class="card article"><div class="row"><span class="badge">${esc(c.field)}</span>${c.sample?'<span class="badge sample">예시(가상 사례)</span>':''}</div><h1 tabindex="-1">${esc(c.title)}</h1><dl class="parts">${part('지적 내용',c.finding)}${part('예방 방법',c.prevent,'prevent')}${part('관련 근거',c.basis)}${part('처분',c.action)}</dl>${itemActs('cases',c.id)}</article></div>`}
+
+function rules(id){const r=RULES.find(x=>x.id===id)||RULES[0];
+  return `<div class="wrap page">${pageHead('감사 관련 규정','2026년 12월 30일에 공개 자료로 확인한 요약입니다. 실제 업무에는 원문을 확인하세요.')}
+  <div class="tabs" role="tablist" aria-label="규정 주제">${RULES.map(x=>`<button class="chip" role="tab" id="tab-${x.id}" aria-controls="panel" aria-selected="${x===r}" tabindex="${x===r?0:-1}" data-act="tab" data-v="${x.id}">${x.name}</button>`).join('')}</div>
+  <div class="rule has-side" role="tabpanel" id="panel" aria-labelledby="tab-${r.id}"><div class="main">
+    <section><h2 style="margin-bottom:.8rem">${r.name}</h2><p class="lead">${r.lead}</p></section>
+    <section><h3>한눈에 보기</h3><dl class="facts">${r.facts.map(f=>`<div><dt style="white-space:pre-line">${f[0]}</dt><dd style="white-space:pre-line">${f[1]}</dd></div>`).join('')}</dl></section>
+    ${r.steps?`<section><h3>${r.stepsTitle||'진행 순서'}</h3><ol class="steps">${r.steps.map(s=>`<li><div><b>${s[0]}</b><p>${s[1]}</p></div></li>`).join('')}</ol></section>`:''}
+    <section><h3>자주 묻는 질문</h3>${r.faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</section></div>
+   <div class="side"><section class="note"><h3 style="color:inherit;margin-bottom:.4rem">확인이 필요해요</h3><p>${r.note}</p></section>
+    <section><label for="memo">내 메모</label><textarea id="memo" rows="7" aria-describedby="memoHint">${esc(db.memos[r.id])}</textarea><p class="soft small" id="memoHint" style="margin:.4rem 0 .8rem">바뀐 기준이나 내부 지침을 적어 두세요.</p><button class="btn line" data-act="memo" data-v="${r.id}">메모 저장</button></section>
+    <section class="src"><h3 style="margin-bottom:.4rem">출처</h3><ul>${r.src.map(s=>`<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${s[0]}<span class="sr"> (새 창)</span></a></li>`).join('')}</ul></section></div></div></div>`}
+
+function ideas(){return `<div class="wrap page">${pageHead('아이디어 저장소','떠오른 생각을 적고 구상, 검토, 실행 단계로 옮깁니다.','ideas','아이디어 적기')}
+  <div class="tools">${searchBox('ideas','제목, 내용, 태그에서 찾기')}<div class="row chips" role="group" aria-label="진행 상태" id="chips">${ideaChips()}</div></div><div id="list">${ideasList()}</div></div>`}
+const ideaChips=()=>chips(['전체',...STATUS],st.ideas.status,'iStatus')+`<button class="chip" data-act="iStar" aria-pressed="${st.ideas.star}">중요만 보기</button>`;
+function ideasList(){const s=st.ideas,q=s.q.trim().toLowerCase();
+  const all=db.ideas.filter(i=>(s.status==='전체'||i.status===s.status)&&(!s.star||i.star)&&(!q||[i.title,i.body,...i.tags].join(' ').toLowerCase().includes(q))).sort((a,b)=>b.star-a.star);
+  if(!all.length)return `<div class="board empty"><p>${db.ideas.length?'조건에 맞는 아이디어가 없습니다.':'아직 아이디어가 없습니다.'}</p></div>`;
+  return `<p class="soft small num" style="margin-bottom:.8rem" role="status">${all.length}건</p><div class="grid">${all.map(i=>`<article class="card idea"><div class="top"><span class="row">${sampleBadge(i)}<span class="soft small">${i.tags.map(t=>'#'+esc(t)).join(' ')}</span></span><button class="icon star" data-act="star" data-id="${esc(i.id)}" aria-pressed="${i.star}" aria-label="${esc(i.title)} 중요 표시"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.700 5.700 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.8z"/></svg></button></div>
+   <h2>${esc(i.title)}</h2><p>${esc(i.body)}</p><div class="end"><select data-status="${esc(i.id)}" aria-label="${esc(i.title)} 진행 상태">${STATUS.map(x=>`<option ${x===i.status?'selected':''}>${x}</option>`).join('')}</select><button class="btn line" data-act="edit" data-kind="ideas" data-id="${esc(i.id)}">수정<span class="sr">: ${esc(i.title)}</span></button></div></article>`).join('')}</div>`}
+
+/* ───── 이동 ───── */
+let first=true,route=['home'];
+function parse(){return location.hash.replace(/^#\/?/,'').split('/').map(x=>{try{return decodeURIComponent(x)}catch(e){return x}})}
+function render(focus){
+  const [p,id]=route=parse();
+  const views={diary:()=>id?diaryOne(id):diary(),cases:()=>id?caseOne(id):cases(),rules:()=>rules(id),ideas};
+  const key=views[p]?p:'home';
+  main.innerHTML=(views[p]||home)();
+  document.querySelectorAll('[data-nav]').forEach(a=>a.dataset.nav===key?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  const h=$('h1',main);document.title=key==='home'?'김지혜 주무관':h.textContent+' | 김지혜 주무관';
+  $('#fab').setAttribute('aria-label',{cases:'새 감사 사례 추가',ideas:'새 아이디어 적기'}[key]||'새 하루기록 쓰기');
+  $('#clearBtn').hidden=!['diary','cases','ideas'].some(k=>db[k].some(x=>x.sample));
+  if(focus){scrollTo(0,0);h.focus({preventScroll:true})}
+}
+const refresh=()=>{const y=scrollY;render();scrollTo(0,y)};
+addEventListener('hashchange',()=>{if(location.hash==='#main')return;closeMenu();render(true)});
+$('#skip').addEventListener('click',e=>{e.preventDefault();main.focus();main.scrollIntoView()});
+
+/* ───── 알림과 확인 ───── */
+let tt;function toast(m){const t=$('#toast');t.textContent=m;clearTimeout(tt);tt=setTimeout(()=>t.textContent='',3500)}
+const saved=m=>toast(save()?m:'저장하지 못했습니다. 백업 파일을 받아 두세요.');
+function ask(title,text,yes){return new Promise(res=>{const d=$('#ask');let ok=false;$('#askT').textContent=title;$('#askP').textContent=text;$('#askYes').textContent=yes;
+  $('#askYes').onclick=()=>{ok=true;d.close()};$('#askNo').onclick=()=>d.close();d.onclose=()=>res(ok);d.showModal();$('#askNo').focus()})}
+
+/* ───── 글쓰기 ───── */
+let ed=null;const dlg=$('#editor'),form=$('#form');
+const inp=(n,l,v,o='')=>`<div><label for="f-${n}">${l}</label><input id="f-${n}" name="${n}" value="${esc(v)}" ${o}></div>`;
+const area=(n,l,v,r=4)=>`<div><label for="f-${n}">${l}</label><textarea id="f-${n}" name="${n}" rows="${r}">${esc(v)}</textarea></div>`;
+const sel=(n,l,v,list)=>`<div><label for="f-${n}">${l}</label><select id="f-${n}" name="${n}">${list.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('')}</select></div>`;
+function fieldsHTML(k,x){
+  const title=`<div><label for="f-title">제목 (필수)</label><input id="f-title" name="title" value="${esc(x.title)}" required maxlength="120" aria-describedby="titleErr"><p class="err" id="titleErr" hidden>제목을 입력해 주세요.</p></div>`;
+  if(k==='diary')return `<div class="two">${inp('date','날짜',x.date||iso(new Date()),'type="date"')}${sel('cat','분류',x.cat||'업무',DIARY_CATS)}</div>${title}${area('body','내용',x.body,9)}`;
+  if(k==='cases')return sel('field','분야',x.field||FIELDS[1],FIELDS)+title+area('finding','지적 내용',x.finding)+area('prevent','예방 방법',x.prevent)+area('basis','관련 근거',x.basis,2)+inp('action','처분',x.action)+'<p class="soft small">학교와 사람을 알아볼 수 있는 정보는 빼고 적어 주세요.</p>';
+  return title+area('body','내용',x.body,6)+`<div class="two">${inp('tags','태그 (쉼표로 구분)',(x.tags||[]).join(', '))}${sel('status','진행 상태',x.status||'구상',STATUS)}</div><label class="check"><input type="checkbox" name="star" ${x.star?'checked':''}>중요 표시</label>`;
+}
+function openEd(kind,item,preset={}){
+  ed={kind,id:item?.id,dirty:false};const k=KINDS[kind];
+  form.innerHTML=`<div class="dlg-head"><h2 id="edTitle">${item?k.name+' 수정':'새 글 쓰기'}</h2><button type="button" class="icon" data-act="edClose" aria-label="닫기"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+   <div class="fields">${item?'':`<div><label for="f-kind">저장할 곳</label><select id="f-kind">${Object.entries(KINDS).map(([v,x])=>`<option value="${v}" ${v===kind?'selected':''}>${x.name}</option>`).join('')}</select></div>`}<div class="fields" id="fz">${fieldsHTML(kind,item||preset)}</div></div>
+   <div class="end-row">${item&&kind==='ideas'?`<button type="button" class="btn danger" style="margin-right:auto" data-act="del" data-kind="ideas" data-id="${esc(item.id)}">삭제</button>`:''}<button type="button" class="btn line" data-act="edClose">취소</button><button class="btn">저장</button></div>`;
+  if(!dlg.open)dlg.showModal();$('#f-title').focus();
+}
+async function closeEd(){if(ed?.dirty&&!await ask('저장하지 않고 닫을까요?','입력한 내용이 사라집니다.','닫기'))return;dlg.close()}
+dlg.addEventListener('cancel',e=>{e.preventDefault();closeEd()});
+form.addEventListener('input',e=>{ed.dirty=true;if(e.target.id==='f-title'&&e.target.value.trim()){e.target.removeAttribute('aria-invalid');$('#titleErr').hidden=true}});
+form.addEventListener('change',e=>{if(e.target.id==='f-kind'){const old=Object.fromEntries(new FormData(form));const text=old.body||old.finding||'';ed.kind=e.target.value;
+  $('#fz').innerHTML=fieldsHTML(ed.kind,{title:old.title,body:text,finding:text})}});
+form.addEventListener('submit',e=>{e.preventDefault();
+  const f=Object.fromEntries(new FormData(form)),t=$('#f-title');
+  if(!f.title.trim()){t.setAttribute('aria-invalid','true');$('#titleErr').hidden=false;t.focus();return}
+  const k=ed.kind,x={...f,title:f.title.trim(),id:ed.id||uid(),sample:false};
+  if(k==='ideas'){x.tags=[...new Set(f.tags.split(',').map(s=>s.trim().replace(/^#/,'')).filter(Boolean))];x.star=!!f.star}
+  if(k==='diary'&&!f.date)x.date=iso(new Date());
+  if(ed.id)db[k]=db[k].map(o=>o.id===ed.id?x:o);else db[k].unshift(x);
+  const isNew=!ed.id;ed.dirty=false;dlg.close();saved('저장했습니다.');
+  if(isNew){ /* 새 글이 보이도록 목록 조건을 풀어 줌 */
+    if(k==='diary')Object.assign(st.diary,{q:'',cat:'전체',date:'',page:1});if(k==='cases')Object.assign(st.cases,{q:'',field:'전체'});if(k==='ideas')Object.assign(st.ideas,{q:'',status:'전체',star:false});
+    const to='#/'+k;if(location.hash!==to){location.hash=to;return}}
+  refresh();
+});
+
+/* ───── 버튼 동작 ───── */
+function closeMenu(){$('#menu').classList.remove('open');$('#burger').setAttribute('aria-expanded','false')}
+function themeIcon(){const d=document.documentElement.dataset.theme==='dark',b=$('#themeBtn');b.setAttribute('aria-pressed',d);
+  b.innerHTML=d?'<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.400 1.400M17.600 17.600L19 19M5 19l1.400-1.400M17.600 6.400L19 5"/></svg>':'<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg>'}
+const setList=fn=>{$('#list').innerHTML=fn()};
+const press=el=>{el.parentElement.querySelectorAll('.chip').forEach(c=>{if(c.dataset.act===el.dataset.act)c.setAttribute('aria-pressed',c===el)})};
+const calMove=(n,act)=>{st.cal=new Date(st.cal.getFullYear(),st.cal.getMonth()+n,1);$('#cal').innerHTML=calHTML();$(`[data-act=${act}]`).focus()};
+const acts={
+  theme(){const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('jh-theme',t)}catch(e){}themeIcon()},
+  menu(){const o=$('#menu').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)},
+  new(b){openEd(b.dataset.kind||(KINDS[route[0]]?route[0]:'diary'))},
+  edit(b){const x=db[b.dataset.kind].find(i=>i.id===b.dataset.id);if(x)openEd(b.dataset.kind,x)},
+  edClose:closeEd,
+  async del(b){const {kind,id}=b.dataset;if(!await ask('이 글을 삭제할까요?','삭제한 글은 되돌릴 수 없습니다.','삭제'))return;
+    db[kind]=db[kind].filter(x=>x.id!==id);if(dlg.open)dlg.close();saved('삭제했습니다.');if(route[1])location.hash='#/'+kind;else refresh()},
+  day(b){const v=b.dataset.v;if(db.diary.some(d=>d.date===v)){Object.assign(st.diary,{date:v,q:'',cat:'전체',page:1});location.hash='#/diary'}else openEd('diary',null,{date:v})},
+  calPrev(){calMove(-1,'calPrev')},calNext(){calMove(1,'calNext')},
+  dCat(b){st.diary.cat=b.dataset.v;st.diary.page=1;press(b);setList(diaryList)},
+  clearDate(){st.diary.date='';setList(diaryList);$('#q').focus()},
+  pg(b){st.diary.page=+b.dataset.v;setList(diaryList);$('h1',main).focus()},
+  cField(b){st.cases.field=b.dataset.v;press(b);setList(casesList)},
+  iStatus(b){st.ideas.status=b.dataset.v;press(b);setList(ideasList)},
+  iStar(b){st.ideas.star=!st.ideas.star;b.setAttribute('aria-pressed',st.ideas.star);setList(ideasList)},
+  star(b){const x=db.ideas.find(i=>i.id===b.dataset.id);x.star=!x.star;saved(x.star?'중요로 표시했습니다.':'중요 표시를 풀었습니다.');setList(ideasList);[...document.querySelectorAll('.star')].find(s=>s.dataset.id===x.id)?.focus()},
+  async tab(b){const to=b.dataset.v;if(!await keepMemo())return;history.replaceState(null,'','#/rules/'+to);render();$('#tab-'+to).focus({preventScroll:true})},
+  memo(b){db.memos[b.dataset.v]=$('#memo').value;saved('메모를 저장했습니다.')},
+  export(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.download='홈페이지백업_'+iso(new Date())+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('백업 파일을 만들었습니다.')},
+  import(){$('#file').click()},
+  async clearSamples(){if(!await ask('예시 글을 모두 지울까요?','"예시" 표시가 있는 글만 지웁니다. 직접 쓴 글은 그대로 둡니다.','예시 지우기'))return;for(const k in KINDS)db[k]=db[k].filter(x=>!x.sample);saved('예시 글을 지웠습니다.');refresh()}
+};
+/* 저장하지 않은 메모는 주제를 옮길 때 함께 저장 */
+async function keepMemo(){const m=$('#memo'),cur=$('[role=tab][aria-selected=true]')?.dataset.v;if(m&&cur&&m.value!==(db.memos[cur]||'')){db.memos[cur]=m.value;saved('메모를 저장했습니다.')}return true}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)acts[b.dataset.act](b);else if(!e.target.closest('.menu'))closeMenu();
+  if(e.target.closest('.menu a,.logo')){closeMenu()}
+  if(e.target.closest('a[data-nav=diary],a.door[href="#/diary"]'))st.diary.date=''});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&$('#menu').classList.contains('open')){closeMenu();$('#burger').focus()}
+  if(e.target.getAttribute?.('role')==='tab'){const i=RULES.findIndex(r=>r.id===e.target.dataset.v),n=RULES.length,j={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key];if(j!==undefined){e.preventDefault();$('#tab-'+RULES[j].id).click()}}
+});
+document.addEventListener('input',e=>{const k=e.target.dataset?.search;if(k){st[k].q=e.target.value;if(k==='diary')st.diary.page=1;setList({diary:diaryList,cases:casesList,ideas:ideasList}[k])}});
+document.addEventListener('focusout',e=>{if(e.target.id==='memo')keepMemo()});
+document.addEventListener('change',e=>{const id=e.target.dataset?.status;if(id){db.ideas.find(i=>i.id===id).status=e.target.value;saved('진행 상태를 바꾸었습니다.')}});
+$('#file').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let d;
+  try{const raw=JSON.parse(await f.text());if(!raw||!['diary','cases','ideas'].every(k=>Array.isArray(raw[k])))throw 0;d=clean(raw)}catch(_){toast('이 홈페이지의 백업 파일이 아닙니다.');return}
+  if(!await ask('백업 파일을 불러올까요?',`하루기록 ${d.diary.length}건, 사례 ${d.cases.length}건, 아이디어 ${d.ideas.length}건을 지금 글에 합칩니다. 같은 글은 백업 내용으로 바뀝니다.`,'불러오기'))return;
+  for(const k in KINDS){const ids=new Set(d[k].map(x=>x.id));db[k]=[...d[k],...db[k].filter(x=>!ids.has(x.id))]}Object.assign(db.memos,d.memos);saved('백업을 불러왔습니다.');refresh()});
+addEventListener('storage',e=>{if(e.key===KEY&&!dlg.open){load();refresh()}});
+
+load();themeIcon();save();render();
+</script>
+</body>
+</html>
