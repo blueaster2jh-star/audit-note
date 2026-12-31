@@ -254,6 +254,9 @@ dialog h2{font-weight:600;color:var(--brand)}
 }
 .rule .main,.rule .side{display:grid;gap:var(--s5);min-width:0}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+:root:not([data-admin]) .adm{display:none!important}
+.cal button:disabled{cursor:default;box-shadow:none}
+.cal button[aria-current=date]:disabled{box-shadow:inset 0 0 0 2px var(--link)}
 @media print{.nav,.fab,.foot,.toast,.tools,.pager,.end-row{display:none!important}body{background:#fff}}
 </style>
 </head>
@@ -282,17 +285,25 @@ dialog h2{font-weight:600;color:var(--brand)}
     <li><a href="https://www.law.go.kr" target="_blank" rel="noopener">국가법령정보센터<span class="sr"> (새 창)</span></a></li>
     <li><a href="https://www.bai.go.kr" target="_blank" rel="noopener">감사원<span class="sr"> (새 창)</span></a></li>
   </ul></nav>
-  <div><h2>백업과 복원</h2><p>글은 지금 쓰는 브라우저에만 저장됩니다. 가끔 백업 파일을 받아 두고, 다른 PC에서는 그 파일로 복원하세요.</p>
+  <div><div class="adm"><h2>백업과 복원</h2><p>글은 온라인 DB에 저장되어 어느 기기에서나 보입니다. 가끔 백업 파일을 받아 두면 더 안전합니다.</p>
     <div class="row"><button class="btn invert" data-act="export">백업 파일 받기</button><button class="btn ghost" data-act="import">복원하기</button><button class="btn ghost" data-act="clearSamples" id="clearBtn">예시 글 지우기</button></div>
     <input type="file" id="file" accept=".json,application/json" hidden aria-label="백업 파일 선택"></div>
+    <div class="row"><button class="btn ghost" data-act="login" id="loginBtn">관리자 로그인</button></div></div>
 </div></footer>
-<button class="fab" data-act="new" id="fab" aria-label="새 글 쓰기"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.500 4.500a2.100 2.100 0 0 1 3 3L8 19l-4 1zM14.500 6.500l3 3"/></svg></button>
+<button class="fab adm" data-act="new" id="fab" aria-label="새 글 쓰기"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.500 4.500a2.100 2.100 0 0 1 3 3L8 19l-4 1zM14.500 6.500l3 3"/></svg></button>
 <dialog id="editor" aria-labelledby="edTitle"><form id="form" novalidate></form></dialog>
+<dialog id="login" aria-labelledby="loginT"><form id="loginForm"><div class="dlg-head"><h2 id="loginT">관리자 로그인</h2></div>
+  <div class="fields"><div><label for="l-email">이메일</label><input id="l-email" type="email" autocomplete="username" required></div><div><label for="l-pw">비밀번호</label><input id="l-pw" type="password" autocomplete="current-password" required></div><p class="err" id="loginErr" role="alert" hidden></p></div>
+  <div class="end-row"><button type="button" class="btn line" data-act="loginClose">취소</button><button class="btn">로그인</button></div></form></dialog>
 <dialog id="ask" aria-labelledby="askT" aria-describedby="askP"><div class="ask"><h2 id="askT"></h2><p id="askP"></p><div class="end-row"><button class="btn line" id="askNo">취소</button><button class="btn" id="askYes"></button></div></div></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="vendor/supabase-2.121.0.js"></script>
 <script>
 'use strict';
+/* ───── Supabase 연결 (공개용 키라 노출되어도 됩니다. 쓰기는 DB 규칙이 관리자만 허용) ───── */
+const SB_URL='https://ufvztpgnfnpvmgsowgkc.supabase.co';
+const SB_KEY='sb_publishable_AwtYgsTmY9huOlJDY9-RvA_pMB-1_gv';
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -310,25 +321,6 @@ const KINDS={
   cases:{name:'감사 사례',page:'cases'},
   ideas:{name:'아이디어',page:'ideas'}
 };
-
-/* ───── 처음 보여 줄 예시 글 (모두 가상) ───── */
-function seed(){
-  const t=iso(new Date());
-  return {diary:[
-    {id:'d1',date:t,cat:'일상',title:'하루기록 사용법',body:'오른쪽 아래 초록 버튼을 누르면 새 글을 쓸 수 있습니다.\n\n홈 화면 달력에서 날짜를 누르면 그날의 기록을 모아 봅니다. 기록이 있는 날은 색으로 표시됩니다.\n\n예시 글은 화면 맨 아래 "예시 글 지우기"로 한 번에 지울 수 있습니다.',sample:true},
-    {id:'d2',date:t,cat:'배움',title:'짧게라도 남기기 좋은 세 가지 질문',body:'1. 오늘 새로 알게 된 규정이나 절차는 무엇인가?\n2. 판단이 어려웠던 일은 무엇이고, 무엇을 근거로 결정했나?\n3. 다음에 같은 일을 만나면 무엇을 먼저 확인할까?',sample:true}
-  ],cases:[
-    {id:'c1',title:'같은 시기의 비슷한 공사를 나누어 수의계약',field:'회계·계약',finding:'같은 건물의 도색과 보수 공사를 한 달 사이 여러 건으로 나누어 각각 수의계약으로 체결함.',basis:'지방자치단체를 당사자로 하는 계약에 관한 법률 시행령의 수의계약 및 공사 분할계약 금지 관련 조항',action:'주의',prevent:'연초에 공사 수요를 모아 통합 발주할 수 있는지 먼저 검토한다.\n나누어 발주할 사유가 있으면 근거를 결재 문서에 남긴다.',sample:true},
-    {id:'c2',title:'부양가족 변동을 신고하지 않아 가족수당 과다 지급',field:'급여',finding:'부양가족이 요건에서 벗어났는데도 변동 신고가 늦어 가족수당이 계속 지급됨.',basis:'지방공무원 수당 등에 관한 규정의 가족수당 관련 조항',action:'시정(과다 지급분 회수)',prevent:'정기적으로 부양가족 변동 여부를 안내하고 확인한다.\n전입, 휴직, 복직 때 신고서를 다시 확인한다.',sample:true},
-    {id:'c3',title:'초과근무 확인 없이 시간외근무수당 지급',field:'인사·복무',finding:'사전 명령과 실제 근무 기록이 맞지 않는데도 확인 없이 수당을 지급함.',basis:'지방공무원 수당 등에 관한 규정의 시간외근무수당 관련 조항, 기관 복무 지침',action:'시정(회수), 주의',prevent:'월 마감 전에 근무 명령과 출퇴근 기록을 대조한다.\n불일치 건은 소명을 받은 뒤 지급한다.',sample:true},
-    {id:'c4',title:'하자담보책임기간 중 하자검사 누락',field:'시설',finding:'준공된 시설공사의 하자담보책임기간에 정기 하자검사를 하지 않고, 만료 전 최종 검사도 빠뜨림.',basis:'지방자치단체를 당사자로 하는 계약에 관한 법령의 하자검사 관련 조항',action:'주의',prevent:'준공할 때 하자만료일과 검사 예정일을 관리대장과 일정에 함께 등록한다.\n담당자가 바뀔 때 인계 목록에 넣는다.',sample:true},
-    {id:'c5',title:'학교생활기록부 정정 증빙자료 미비',field:'학사',finding:'학교생활기록부를 정정하면서 객관적인 증빙자료를 갖추지 않고 정정대장 기재도 일부 빠뜨림.',basis:'학교생활기록 작성 및 관리지침(교육부훈령)',action:'주의',prevent:'정정 전에 증빙자료, 심의 절차, 정정대장 기재를 점검표로 확인한다.',sample:true}
-  ],ideas:[
-    {id:'i1',title:'신규 담당자용 계약 자가점검표',body:'자주 틀리는 항목만 한 장으로 추려서 결재 전에 확인하게 하기',tags:['계약','예방'],status:'검토',star:true,sample:true},
-    {id:'i2',title:'이달의 감사 사례 카드',body:'매월 한 건씩, 지적 내용보다 예방 방법을 크게 보여 주기',tags:['홍보','사례'],status:'구상',star:false,sample:true},
-    {id:'i3',title:'일상감사 의뢰 전 확인 목록',body:'빠뜨리기 쉬운 서류를 의뢰 부서가 먼저 확인할 수 있게 정리',tags:['일상감사'],status:'구상',star:false,sample:true}
-  ],memos:{}};
-}
 
 /* ───── 규정 자료 (2026. 12. 30. 공개 자료 확인) ───── */
 const LAW='https://www.law.go.kr/LSW//ordinInfoP.do?ordinSeq=1921571&chrClsCd=010202';
@@ -363,28 +355,49 @@ const RULES=[
 ];
 
 /* ───── 저장 ───── */
-let db, storageOK=true;
+let db={diary:[],cases:[],ideas:[],memos:{}},state='loading',isAdmin=false;
 function clean(raw){
   const s=v=>typeof v==='string'?v:(v==null?'':String(v)), A=v=>Array.isArray(v)?v.filter(x=>x&&typeof x==='object'):[];
   const pick=(v,list,d)=>list.includes(v)?v:d;
   const memos={}; if(raw.memos&&typeof raw.memos==='object') for(const r of RULES) if(raw.memos[r.id]) memos[r.id]=s(raw.memos[r.id]);
   return {
-    diary:A(raw.diary).map(x=>({id:s(x.id)||uid(),date:/^\d{4}-\d\d-\d\d$/.test(x.date)?x.date:iso(new Date()),cat:pick(x.cat,DIARY_CATS,'업무'),title:s(x.title),body:s(x.body),sample:!!x.sample})),
-    cases:A(raw.cases).map(x=>({id:s(x.id)||uid(),title:s(x.title),field:pick(x.field,FIELDS,'기타'),finding:s(x.finding),basis:s(x.basis),action:s(x.action),prevent:s(x.prevent),sample:!!x.sample})),
-    ideas:A(raw.ideas).map(x=>({id:s(x.id)||uid(),title:s(x.title),body:s(x.body),tags:(Array.isArray(x.tags)?x.tags:[]).map(s).filter(Boolean),status:pick(x.status,STATUS,'구상'),star:!!x.star,sample:!!x.sample})),
+    diary:A(raw.diary).map(x=>({id:s(x.id)||uid(),at:s(x.at),date:/^\d{4}-\d\d-\d\d$/.test(x.date)?x.date:iso(new Date()),cat:pick(x.cat,DIARY_CATS,'업무'),title:s(x.title),body:s(x.body),sample:!!x.sample})),
+    cases:A(raw.cases).map(x=>({id:s(x.id)||uid(),at:s(x.at),title:s(x.title),field:pick(x.field,FIELDS,'기타'),finding:s(x.finding),basis:s(x.basis),action:s(x.action),prevent:s(x.prevent),sample:!!x.sample})),
+    ideas:A(raw.ideas).map(x=>({id:s(x.id)||uid(),at:s(x.at),title:s(x.title),body:s(x.body),tags:(Array.isArray(x.tags)?x.tags:[]).map(s).filter(Boolean),status:pick(x.status,STATUS,'구상'),star:!!x.star,sample:!!x.sample})),
     memos};
 }
-function load(){
-  let raw=null;
-  try{raw=localStorage.getItem(KEY)}catch(e){storageOK=false}
-  if(raw){try{db=clean(JSON.parse(raw));return}catch(e){try{localStorage.setItem(KEY+'-damaged',raw)}catch(_){}}}
-  db=seed();
+const sb=window.supabase&&supabase.createClient(SB_URL,SB_KEY);
+const toRow=({at,...x})=>({...x,created_at:at});
+const fromRow=({created_at,...x})=>({...x,at:created_at});
+async function fetchAll(table){ /* 한 번에 최대 1000건씩 끝까지 */
+  const out=[];for(;;){const {data,error}=await sb.from(table).select('*').order('created_at',{ascending:false}).order('id').range(out.length,out.length+999);
+    if(error)throw error;out.push(...data);if(data.length<1000)return out}
 }
-function save(){
-  try{localStorage.setItem(KEY,JSON.stringify(db));storageOK=true}catch(e){storageOK=false}
-  showWarn();return storageOK;
+async function load(){
+  try{if(!sb)throw new Error('supabase');
+    const got=await Promise.all(Object.keys(KINDS).map(fetchAll));
+    const raw={memos:db.memos};Object.keys(KINDS).forEach((k,i)=>raw[k]=got[i].map(fromRow));db=clean(raw);state='ok';
+  }catch(e){console.error(e);state='error'}
+  $('#warn').hidden=state==='ok';$('#warn').textContent=state==='ok'?'':'글을 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.';
 }
-function showWarn(){$('#warn').hidden=storageOK;$('#warn').textContent=storageOK?'':'이 브라우저에 글을 저장할 수 없습니다. 창을 닫기 전에 맨 아래에서 백업 파일을 받아 두세요.'}
+async function loadMemos(){const {data,error}=await sb.from('memos').select('*');if(!error)db.memos=Object.fromEntries(data.map(m=>[m.rule_id,m.body]));return !error}
+/* 저장·삭제: DB에 먼저 반영하고, 성공했을 때만 화면을 바꿈 */
+async function put(table,rows){if(!rows.length)return true;
+  try{const {data,error}=await sb.from(table).upsert(rows).select();if(error)throw error;return data.length===rows.length}catch(e){console.error(e);return false}}
+async function drop(table,ids){if(!ids.length)return true;
+  try{const {data,error}=await sb.from(table).delete().in('id',ids).select('id');if(error)throw error;
+    if(data.length===ids.length)return true;
+    const left=await sb.from(table).select('id').in('id',ids);return !left.error&&!left.data.length}catch(e){console.error(e);return false}}
+const FAIL='저장하지 못했습니다. 인터넷 연결과 로그인 상태를 확인해 주세요.';
+/* 백업이나 이 브라우저의 옛 글을 DB에 합침 */
+async function merge(d){
+  const base=Date.now();
+  for(const k in KINDS){const old=new Map(db[k].map(x=>[x.id,x])),uniq=[...new Map(d[k].map(x=>[x.id,x])).values()];
+    const rows=uniq.map((x,i)=>({...x,title:x.title.trim().slice(0,200)||'제목 없음',at:isNaN(Date.parse(x.at))?old.get(x.id)?.at||new Date(base-i).toISOString():x.at}));
+    for(let i=0;i<rows.length;i+=200)if(!await put(k,rows.slice(i,i+200).map(toRow))){await load();return false}}
+  const ok=await put('memos',Object.entries(d.memos).map(([rule_id,body])=>({rule_id,body})));
+  await load();return await loadMemos()&&ok&&state==='ok';
+}
 
 /* ───── 화면 ───── */
 const st={diary:{q:'',cat:'전체',date:'',page:1},cases:{q:'',field:'전체'},ideas:{q:'',status:'전체',star:false},cal:null};
@@ -399,7 +412,7 @@ function calHTML(){
   const y=c.getFullYear(),m=c.getMonth(),n=new Date(y,m+1,0).getDate(),today=iso(new Date()),days={};
   db.diary.forEach(d=>days[d.date]=(days[d.date]||0)+1);
   let h='';for(let i=1;i<=n;i++){const k=iso(new Date(y,m,i)),v=days[k];
-    h+=`<button data-act="day" data-v="${k}" class="${v?'has':''}" ${k===today?'aria-current="date"':''} ${i===1?`style="grid-column-start:${c.getDay()+1}"`:''} aria-label="${m+1}월 ${i}일, ${v?`기록 ${v}건 보기`:'새 기록 쓰기'}">${i}</button>`}
+    h+=`<button data-act="day" data-v="${k}" class="${v?'has':''}" ${k===today?'aria-current="date"':''} ${i===1?`style="grid-column-start:${c.getDay()+1}"`:''} ${v||isAdmin?'':'disabled'} aria-label="${m+1}월 ${i}일, ${v?`기록 ${v}건 보기`:isAdmin?'새 기록 쓰기':'기록 없음'}">${i}</button>`}
   return `<div class="cal-head"><button class="icon" data-act="calPrev" aria-label="이전 달"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2 aria-live="polite" style="font-size:1.9rem;font-weight:600">${y}년 ${m+1}월</h2><button class="icon" data-act="calNext" aria-label="다음 달"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
   <div class="cal">${['일','월','화','수','목','금','토'].map(d=>`<span aria-hidden="true">${d}</span>`).join('')}${h}</div>`;
 }
@@ -408,15 +421,16 @@ function home(){
   const door=(p,t,d,c)=>`<a class="card door" href="#/${p}"><h2>${t}</h2><p>${d}</p><span class="count num">${c}</span></a>`;
   return `<div class="wrap"><section class="hero"><div><p class="soft">${now.getMonth()+1}월 ${now.getDate()}일 ${'일월화수목금토'[now.getDay()]}요일</p>
     <h1 tabindex="-1">하루를 적고,<br>사례에서 배웁니다</h1><p class="lead">경상북도교육청 감사관실 김지혜 주무관의 업무 기록과 감사 자료를 모아 둔 곳입니다.</p>
-    <div class="row"><button class="btn" data-act="new" data-kind="diary">오늘 기록 쓰기</button><a class="btn line" href="#/cases">감사 사례 보기</a></div></div>
+    <div class="row"><button class="btn adm" data-act="new" data-kind="diary">오늘 기록 쓰기</button><a class="btn line" href="#/cases">감사 사례 보기</a></div></div>
     <div class="card" id="cal">${calHTML()}</div></section>
     <div class="doors">${door('diary','나의 하루기록','날짜별로 남기는 업무와 배움',`${db.diary.length}건`)}${door('cases','감사 사례집','분야별 지적 사례와 예방 방법',`${db.cases.length}건`)}${door('rules','감사 관련 규정','감사안심제, 일상감사, 사전 예방',`${RULES.length}개 주제`)}${door('ideas','아이디어 저장소','떠오른 생각을 실행까지',`${db.ideas.length}건`)}</div></div>
   <section class="band"><div class="wrap"><div><h2>지적보다 예방이 먼저인 감사</h2><p style="margin:1.6rem 0 2.4rem">자주 찾는 제도의 대상과 절차, 근거를 정리했습니다.</p><a class="btn invert" href="#/rules">규정 모두 보기</a></div>
     <ul>${RULES.map(r=>`<li><a href="#/rules/${r.id}"><b>${r.name}</b><span>${r.desc}</span></a></li>`).join('')}</ul></div></section>
-  <div class="wrap recent"><section><div class="sec-head"><h2>최근 하루기록</h2><a href="#/diary">모두 보기</a></div>${recent.length?`<ul class="board">${recent.map(boardRow).join('')}</ul>`:`<div class="board empty"><p>아직 기록이 없습니다.</p><button class="btn" data-act="new" data-kind="diary">첫 기록 쓰기</button></div>`}</section>
-  <section><div class="sec-head"><h2>아이디어</h2><a href="#/ideas">모두 보기</a></div>${ideas.length?`<ul class="board">${ideas.map(i=>`<li><a href="#/ideas"><span class="t">${esc(i.title)}</span><span class="m"><span class="badge">${esc(i.status)}</span></span></a></li>`).join('')}</ul>`:`<div class="board empty"><p>아직 아이디어가 없습니다.</p><button class="btn" data-act="new" data-kind="ideas">아이디어 적기</button></div>`}</section></div>`;
+  <div class="wrap recent"><section><div class="sec-head"><h2>최근 하루기록</h2><a href="#/diary">모두 보기</a></div>${recent.length?`<ul class="board">${recent.map(boardRow).join('')}</ul>`:`<div class="board empty"><p>${none('아직 기록이 없습니다.')}</p><button class="btn adm" data-act="new" data-kind="diary">첫 기록 쓰기</button></div>`}</section>
+  <section><div class="sec-head"><h2>아이디어</h2><a href="#/ideas">모두 보기</a></div>${ideas.length?`<ul class="board">${ideas.map(i=>`<li><a href="#/ideas"><span class="t">${esc(i.title)}</span><span class="m"><span class="badge">${esc(i.status)}</span></span></a></li>`).join('')}</ul>`:`<div class="board empty"><p>${none('아직 아이디어가 없습니다.')}</p><button class="btn adm" data-act="new" data-kind="ideas">아이디어 적기</button></div>`}</section></div>`;
 }
-const pageHead=(t,p,kind,label)=>`<div class="page-head"><div><h1 tabindex="-1">${t}</h1><p>${p}</p></div>${kind?`<button class="btn" data-act="new" data-kind="${kind}">${label}</button>`:''}</div>`;
+const none=t=>state==='loading'?'불러오는 중입니다.':state==='error'?'글을 불러오지 못했습니다.':t;
+const pageHead=(t,p,kind,label)=>`<div class="page-head"><div><h1 tabindex="-1">${t}</h1><p>${p}</p></div>${kind?`<button class="btn adm" data-act="new" data-kind="${kind}">${label}</button>`:''}</div>`;
 const searchBox=(k,l)=>`<div class="search"><label for="q">${l}</label><input id="q" type="search" data-search="${k}" value="${esc(st[k].q)}" autocomplete="off"></div>`;
 
 function diary(){return `<div class="wrap page">${pageHead('나의 하루기록','그날의 업무와 배운 점을 날짜순으로 모읍니다.','diary','새 기록 쓰기')}
@@ -426,12 +440,12 @@ function diaryList(){
   const all=byDate().filter(d=>(s.cat==='전체'||d.cat===s.cat)&&(!s.date||d.date===s.date)&&(!q||(d.title+d.body).toLowerCase().includes(q)));
   const pages=Math.max(1,Math.ceil(all.length/10));s.page=Math.min(s.page,pages);
   const dateTag=s.date?`<div class="row" style="margin-bottom:1.6rem"><p>${dot(s.date)} 기록만 보는 중</p><button class="btn line" data-act="clearDate">전체 날짜 보기</button></div>`:'';
-  if(!all.length)return dateTag+`<div class="board empty"><p>${db.diary.length?'조건에 맞는 기록이 없습니다.':'아직 기록이 없습니다.'}</p></div>`;
+  if(!all.length)return dateTag+`<div class="board empty"><p>${db.diary.length?'조건에 맞는 기록이 없습니다.':none('아직 기록이 없습니다.')}</p></div>`;
   return dateTag+`<p class="soft small num" style="margin-bottom:.8rem" role="status">${all.length}건</p><ul class="board">${all.slice((s.page-1)*10,s.page*10).map(boardRow).join('')}</ul>`+
    (pages>1?`<nav class="pager" aria-label="페이지">${Array.from({length:pages},(_,i)=>`<button class="chip" data-act="pg" data-v="${i+1}" ${i+1===s.page?'aria-current="page" aria-pressed="true"':''} aria-label="${i+1}페이지">${i+1}</button>`).join('')}</nav>`:'');
 }
-const itemActs=(k,id)=>`<div class="row"><button class="btn line" data-act="edit" data-kind="${k}" data-id="${esc(id)}">수정</button><button class="btn danger" data-act="del" data-kind="${k}" data-id="${esc(id)}">삭제</button></div>`;
-const missing=p=>`<div class="wrap page"><h1 tabindex="-1">글을 찾을 수 없습니다</h1><p>삭제되었거나 다른 브라우저에 저장된 글입니다.</p><a class="back" href="#/${p}">목록으로</a></div>`;
+const itemActs=(k,id)=>`<div class="row adm"><button class="btn line" data-act="edit" data-kind="${k}" data-id="${esc(id)}">수정</button><button class="btn danger" data-act="del" data-kind="${k}" data-id="${esc(id)}">삭제</button></div>`;
+const missing=p=>`<div class="wrap page"><h1 tabindex="-1">${none('글을 찾을 수 없습니다')}</h1>${state==='ok'?'<p>삭제되었거나 주소가 잘못되었습니다.</p>':''}<a class="back" href="#/${p}">목록으로</a></div>`;
 function diaryOne(id){const d=db.diary.find(x=>x.id===id);if(!d)return missing('diary');
   return `<div class="wrap page"><a class="back" href="#/diary">‹ 하루기록 목록</a><article class="card article"><div class="row"><span class="badge">${esc(d.cat)}</span>${sampleBadge(d)}<time class="soft num" datetime="${d.date}">${dot(d.date)}</time></div><h1 tabindex="-1">${esc(d.title)}</h1><div class="body">${esc(d.body)}</div>${itemActs('diary',d.id)}</article></div>`}
 
@@ -439,7 +453,7 @@ function cases(){return `<div class="wrap page">${pageHead('감사 사례집','�
   <div class="tools">${searchBox('cases','사례에서 찾기')}<div class="row chips" role="group" aria-label="분야" id="chips">${chips(['전체',...FIELDS],st.cases.field,'cField')}</div></div><div id="list">${casesList()}</div></div>`}
 function casesList(){const s=st.cases,q=s.q.trim().toLowerCase();
   const all=db.cases.filter(c=>(s.field==='전체'||c.field===s.field)&&(!q||[c.title,c.finding,c.basis,c.action,c.prevent].join(' ').toLowerCase().includes(q)));
-  if(!all.length)return `<div class="board empty"><p>${db.cases.length?'조건에 맞는 사례가 없습니다.':'아직 사례가 없습니다.'}</p></div>`;
+  if(!all.length)return `<div class="board empty"><p>${db.cases.length?'조건에 맞는 사례가 없습니다.':none('아직 사례가 없습니다.')}</p></div>`;
   return `<p class="soft small num" style="margin-bottom:.8rem" role="status">${all.length}건</p><div class="grid">${all.map(c=>`<a class="card case" href="#/cases/${encodeURIComponent(c.id)}"><span class="row"><span class="badge">${esc(c.field)}</span>${sampleBadge(c)}</span><h2>${esc(c.title)}</h2><p>${esc(c.finding)}</p></a>`).join('')}</div>`}
 function caseOne(id){const c=db.cases.find(x=>x.id===id);if(!c)return missing('cases');
   const part=(t,v,k='')=>v?`<div class="${k}"><dt>${t}</dt><dd>${esc(v)}</dd></div>`:'';
@@ -453,8 +467,8 @@ function rules(id){const r=RULES.find(x=>x.id===id)||RULES[0];
     <section><h3>한눈에 보기</h3><dl class="facts">${r.facts.map(f=>`<div><dt style="white-space:pre-line">${f[0]}</dt><dd style="white-space:pre-line">${f[1]}</dd></div>`).join('')}</dl></section>
     ${r.steps?`<section><h3>${r.stepsTitle||'진행 순서'}</h3><ol class="steps">${r.steps.map(s=>`<li><div><b>${s[0]}</b><p>${s[1]}</p></div></li>`).join('')}</ol></section>`:''}
     <section><h3>자주 묻는 질문</h3>${r.faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</section></div>
-   <div class="side"><section class="note"><h3 style="color:inherit;margin-bottom:.4rem">확인이 필요해요</h3><p>${r.note}</p></section>
-    <section><label for="memo">내 메모</label><textarea id="memo" rows="7" aria-describedby="memoHint">${esc(db.memos[r.id])}</textarea><p class="soft small" id="memoHint" style="margin:.4rem 0 .8rem">바뀐 기준이나 내부 지침을 적어 두세요.</p><button class="btn line" data-act="memo" data-v="${r.id}">메모 저장</button></section>
+   <div class="side"><section class="note"><h3 style="color:inherit;margin-bottom:.4rem">확인이 필요해요</h3><p>${isAdmin?r.note:r.note.replace(" 내부 운영 계획을 확인한 뒤 아래 메모에 채워 주세요.","")}</p></section>
+    <section class="adm"><label for="memo">내 메모 (관리자만 보임)</label><textarea id="memo" rows="7" aria-describedby="memoHint">${esc(db.memos[r.id])}</textarea><p class="soft small" id="memoHint" style="margin:.4rem 0 .8rem">바뀐 기준이나 내부 지침을 적어 두세요.</p><button class="btn line" data-act="memo" data-v="${r.id}">메모 저장</button></section>
     <section class="src"><h3 style="margin-bottom:.4rem">출처</h3><ul>${r.src.map(s=>`<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${s[0]}<span class="sr"> (새 창)</span></a></li>`).join('')}</ul></section></div></div></div>`}
 
 function ideas(){return `<div class="wrap page">${pageHead('아이디어 저장소','떠오른 생각을 적고 구상, 검토, 실행 단계로 옮깁니다.','ideas','아이디어 적기')}
@@ -462,9 +476,9 @@ function ideas(){return `<div class="wrap page">${pageHead('아이디어 저장�
 const ideaChips=()=>chips(['전체',...STATUS],st.ideas.status,'iStatus')+`<button class="chip" data-act="iStar" aria-pressed="${st.ideas.star}">중요만 보기</button>`;
 function ideasList(){const s=st.ideas,q=s.q.trim().toLowerCase();
   const all=db.ideas.filter(i=>(s.status==='전체'||i.status===s.status)&&(!s.star||i.star)&&(!q||[i.title,i.body,...i.tags].join(' ').toLowerCase().includes(q))).sort((a,b)=>b.star-a.star);
-  if(!all.length)return `<div class="board empty"><p>${db.ideas.length?'조건에 맞는 아이디어가 없습니다.':'아직 아이디어가 없습니다.'}</p></div>`;
-  return `<p class="soft small num" style="margin-bottom:.8rem" role="status">${all.length}건</p><div class="grid">${all.map(i=>`<article class="card idea"><div class="top"><span class="row">${sampleBadge(i)}<span class="soft small">${i.tags.map(t=>'#'+esc(t)).join(' ')}</span></span><button class="icon star" data-act="star" data-id="${esc(i.id)}" aria-pressed="${i.star}" aria-label="${esc(i.title)} 중요 표시"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.700 5.700 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.8z"/></svg></button></div>
-   <h2>${esc(i.title)}</h2><p>${esc(i.body)}</p><div class="end"><select data-status="${esc(i.id)}" aria-label="${esc(i.title)} 진행 상태">${STATUS.map(x=>`<option ${x===i.status?'selected':''}>${x}</option>`).join('')}</select><button class="btn line" data-act="edit" data-kind="ideas" data-id="${esc(i.id)}">수정<span class="sr">: ${esc(i.title)}</span></button></div></article>`).join('')}</div>`}
+  if(!all.length)return `<div class="board empty"><p>${db.ideas.length?'조건에 맞는 아이디어가 없습니다.':none('아직 아이디어가 없습니다.')}</p></div>`;
+  return `<p class="soft small num" style="margin-bottom:.8rem" role="status">${all.length}건</p><div class="grid">${all.map(i=>`<article class="card idea"><div class="top"><span class="row">${sampleBadge(i)}<span class="soft small">${i.tags.map(t=>'#'+esc(t)).join(' ')}</span></span>${isAdmin?`<button class="icon star" data-act="star" data-id="${esc(i.id)}" aria-pressed="${i.star}" aria-label="${esc(i.title)} 중요 표시"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.700 5.700 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.8z"/></svg></button>`:i.star?'<span class="badge">중요</span>':''}</div>
+   <h2>${esc(i.title)}</h2><p>${esc(i.body)}</p><div class="end">${isAdmin?`<select data-status="${esc(i.id)}" aria-label="${esc(i.title)} 진행 상태">${STATUS.map(x=>`<option ${x===i.status?'selected':''}>${x}</option>`).join('')}</select><button class="btn line" data-act="edit" data-kind="ideas" data-id="${esc(i.id)}">수정<span class="sr">: ${esc(i.title)}</span></button>`:`<span class="badge">${esc(i.status)}</span>`}</div></article>`).join('')}</div>`}
 
 /* ───── 이동 ───── */
 let first=true,route=['home'];
@@ -486,7 +500,6 @@ $('#skip').addEventListener('click',e=>{e.preventDefault();main.focus();main.scr
 
 /* ───── 알림과 확인 ───── */
 let tt;function toast(m){const t=$('#toast');t.textContent=m;clearTimeout(tt);tt=setTimeout(()=>t.textContent='',3500)}
-const saved=m=>toast(save()?m:'저장하지 못했습니다. 백업 파일을 받아 두세요.');
 function ask(title,text,yes){return new Promise(res=>{const d=$('#ask');let ok=false;$('#askT').textContent=title;$('#askP').textContent=text;$('#askYes').textContent=yes;
   $('#askYes').onclick=()=>{ok=true;d.close()};$('#askNo').onclick=()=>d.close();d.onclose=()=>res(ok);d.showModal();$('#askNo').focus()})}
 
@@ -505,7 +518,7 @@ function openEd(kind,item,preset={}){
   ed={kind,id:item?.id,dirty:false};const k=KINDS[kind];
   form.innerHTML=`<div class="dlg-head"><h2 id="edTitle">${item?k.name+' 수정':'새 글 쓰기'}</h2><button type="button" class="icon" data-act="edClose" aria-label="닫기"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
    <div class="fields">${item?'':`<div><label for="f-kind">저장할 곳</label><select id="f-kind">${Object.entries(KINDS).map(([v,x])=>`<option value="${v}" ${v===kind?'selected':''}>${x.name}</option>`).join('')}</select></div>`}<div class="fields" id="fz">${fieldsHTML(kind,item||preset)}</div></div>
-   <div class="end-row">${item&&kind==='ideas'?`<button type="button" class="btn danger" style="margin-right:auto" data-act="del" data-kind="ideas" data-id="${esc(item.id)}">삭제</button>`:''}<button type="button" class="btn line" data-act="edClose">취소</button><button class="btn">저장</button></div>`;
+   <p class="err" id="saveErr" role="alert" hidden>${FAIL} 입력한 내용은 그대로 있습니다.</p><div class="end-row">${item&&kind==='ideas'?`<button type="button" class="btn danger" style="margin-right:auto" data-act="del" data-kind="ideas" data-id="${esc(item.id)}">삭제</button>`:''}<button type="button" class="btn line" data-act="edClose">취소</button><button class="btn">저장</button></div>`;
   if(!dlg.open)dlg.showModal();$('#f-title').focus();
 }
 async function closeEd(){if(ed?.dirty&&!await ask('저장하지 않고 닫을까요?','입력한 내용이 사라집니다.','닫기'))return;dlg.close()}
@@ -513,14 +526,17 @@ dlg.addEventListener('cancel',e=>{e.preventDefault();closeEd()});
 form.addEventListener('input',e=>{ed.dirty=true;if(e.target.id==='f-title'&&e.target.value.trim()){e.target.removeAttribute('aria-invalid');$('#titleErr').hidden=true}});
 form.addEventListener('change',e=>{if(e.target.id==='f-kind'){const old=Object.fromEntries(new FormData(form));const text=old.body||old.finding||'';ed.kind=e.target.value;
   $('#fz').innerHTML=fieldsHTML(ed.kind,{title:old.title,body:text,finding:text})}});
-form.addEventListener('submit',e=>{e.preventDefault();
+form.addEventListener('submit',async e=>{e.preventDefault();
   const f=Object.fromEntries(new FormData(form)),t=$('#f-title');
   if(!f.title.trim()){t.setAttribute('aria-invalid','true');$('#titleErr').hidden=false;t.focus();return}
-  const k=ed.kind,x={...f,title:f.title.trim(),id:ed.id||uid(),sample:false};
+  const k=ed.kind,x={...f,title:f.title.trim(),id:ed.id||uid(),at:db[k].find(o=>o.id===ed.id)?.at||new Date().toISOString(),sample:false};
   if(k==='ideas'){x.tags=[...new Set(f.tags.split(',').map(s=>s.trim().replace(/^#/,'')).filter(Boolean))];x.star=!!f.star}
   if(k==='diary'&&!f.date)x.date=iso(new Date());
-  if(ed.id)db[k]=db[k].map(o=>o.id===ed.id?x:o);else db[k].unshift(x);
-  const isNew=!ed.id;ed.dirty=false;dlg.close();saved('저장했습니다.');
+  const cur=ed,btn=form.querySelector('.end-row .btn:not([type])');if(btn.disabled)return;btn.disabled=true;
+  const ok=await put(k,[toRow(x)]);btn.disabled=false;
+  if(!ok){toast(FAIL);if(ed===cur)$('#saveErr').hidden=false;return}
+  if(cur.id)db[k]=db[k].map(o=>o.id===ed.id?x:o);else db[k].unshift(x);
+  const isNew=!cur.id;cur.dirty=false;if(ed===cur)dlg.close();toast('저장했습니다.');
   if(isNew){ /* 새 글이 보이도록 목록 조건을 풀어 줌 */
     if(k==='diary')Object.assign(st.diary,{q:'',cat:'전체',date:'',page:1});if(k==='cases')Object.assign(st.cases,{q:'',field:'전체'});if(k==='ideas')Object.assign(st.ideas,{q:'',status:'전체',star:false});
     const to='#/'+k;if(location.hash!==to){location.hash=to;return}}
@@ -541,8 +557,9 @@ const acts={
   edit(b){const x=db[b.dataset.kind].find(i=>i.id===b.dataset.id);if(x)openEd(b.dataset.kind,x)},
   edClose:closeEd,
   async del(b){const {kind,id}=b.dataset;if(!await ask('이 글을 삭제할까요?','삭제한 글은 되돌릴 수 없습니다.','삭제'))return;
-    db[kind]=db[kind].filter(x=>x.id!==id);if(dlg.open)dlg.close();saved('삭제했습니다.');if(route[1])location.hash='#/'+kind;else refresh()},
-  day(b){const v=b.dataset.v;if(db.diary.some(d=>d.date===v)){Object.assign(st.diary,{date:v,q:'',cat:'전체',page:1});location.hash='#/diary'}else openEd('diary',null,{date:v})},
+    if(!await drop(kind,[id])){toast('삭제하지 못했습니다. 인터넷 연결과 로그인 상태를 확인해 주세요.');return}
+    db[kind]=db[kind].filter(x=>x.id!==id);if(dlg.open)dlg.close();toast('삭제했습니다.');if(route[1])location.hash='#/'+kind;else refresh()},
+  day(b){const v=b.dataset.v;if(db.diary.some(d=>d.date===v)){Object.assign(st.diary,{date:v,q:'',cat:'전체',page:1});location.hash='#/diary'}else if(isAdmin)openEd('diary',null,{date:v})},
   calPrev(){calMove(-1,'calPrev')},calNext(){calMove(1,'calNext')},
   dCat(b){st.diary.cat=b.dataset.v;st.diary.page=1;press(b);setList(diaryList)},
   clearDate(){st.diary.date='';setList(diaryList);$('#q').focus()},
@@ -550,15 +567,19 @@ const acts={
   cField(b){st.cases.field=b.dataset.v;press(b);setList(casesList)},
   iStatus(b){st.ideas.status=b.dataset.v;press(b);setList(ideasList)},
   iStar(b){st.ideas.star=!st.ideas.star;b.setAttribute('aria-pressed',st.ideas.star);setList(ideasList)},
-  star(b){const x=db.ideas.find(i=>i.id===b.dataset.id);x.star=!x.star;saved(x.star?'중요로 표시했습니다.':'중요 표시를 풀었습니다.');setList(ideasList);[...document.querySelectorAll('.star')].find(s=>s.dataset.id===x.id)?.focus()},
+  async star(b){const x=db.ideas.find(i=>i.id===b.dataset.id),star=!x.star;if(!await put('ideas',[toRow({...x,star})])){toast(FAIL);return}x.star=star;toast(x.star?'중요로 표시했습니다.':'중요 표시를 풀었습니다.');setList(ideasList);[...document.querySelectorAll('.star')].find(s=>s.dataset.id===x.id)?.focus()},
   async tab(b){const to=b.dataset.v;if(!await keepMemo())return;history.replaceState(null,'','#/rules/'+to);render();$('#tab-'+to).focus({preventScroll:true})},
-  memo(b){db.memos[b.dataset.v]=$('#memo').value;saved('메모를 저장했습니다.')},
+  memo(b){return saveMemo(b.dataset.v,$('#memo').value)},
   export(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.download='홈페이지백업_'+iso(new Date())+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('백업 파일을 만들었습니다.')},
   import(){$('#file').click()},
-  async clearSamples(){if(!await ask('예시 글을 모두 지울까요?','"예시" 표시가 있는 글만 지웁니다. 직접 쓴 글은 그대로 둡니다.','예시 지우기'))return;for(const k in KINDS)db[k]=db[k].filter(x=>!x.sample);saved('예시 글을 지웠습니다.');refresh()}
+  async clearSamples(){if(!await ask('예시 글을 모두 지울까요?','"예시" 표시가 있는 글만 지웁니다. 직접 쓴 글은 그대로 둡니다.','예시 지우기'))return;let ok=true;for(const k in KINDS){const ids=db[k].filter(x=>x.sample).map(x=>x.id);if(await drop(k,ids))db[k]=db[k].filter(x=>!x.sample);else ok=false}toast(ok?'예시 글을 지웠습니다.':'일부를 지우지 못했습니다. 다시 시도해 주세요.');refresh()},
+  async login(){if(isAdmin){if(!await ask('로그아웃할까요?','글을 쓰려면 다시 로그인해야 합니다.','로그아웃'))return;await keepMemo();await sb.auth.signOut({scope:'local'});toast('로그아웃했습니다.');return}
+    $('#loginErr').hidden=true;$('#login').showModal();$('#l-email').focus()},
+  loginClose(){$('#login').close()}
 };
+async function saveMemo(id,body){if(!await put('memos',[{rule_id:id,body}])){toast(FAIL);return false}db.memos[id]=body;toast('메모를 저장했습니다.');return true}
 /* 저장하지 않은 메모는 주제를 옮길 때 함께 저장 */
-async function keepMemo(){const m=$('#memo'),cur=$('[role=tab][aria-selected=true]')?.dataset.v;if(m&&cur&&m.value!==(db.memos[cur]||'')){db.memos[cur]=m.value;saved('메모를 저장했습니다.')}return true}
+async function keepMemo(){const m=$('#memo'),cur=$('[role=tab][aria-selected=true]')?.dataset.v;if(isAdmin&&m&&cur&&m.value!==(db.memos[cur]||''))return saveMemo(cur,m.value);return true}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)acts[b.dataset.act](b);else if(!e.target.closest('.menu'))closeMenu();
   if(e.target.closest('.menu a,.logo')){closeMenu()}
   if(e.target.closest('a[data-nav=diary],a.door[href="#/diary"]'))st.diary.date=''});
@@ -568,14 +589,36 @@ document.addEventListener('keydown',e=>{
 });
 document.addEventListener('input',e=>{const k=e.target.dataset?.search;if(k){st[k].q=e.target.value;if(k==='diary')st.diary.page=1;setList({diary:diaryList,cases:casesList,ideas:ideasList}[k])}});
 document.addEventListener('focusout',e=>{if(e.target.id==='memo')keepMemo()});
-document.addEventListener('change',e=>{const id=e.target.dataset?.status;if(id){db.ideas.find(i=>i.id===id).status=e.target.value;saved('진행 상태를 바꾸었습니다.')}});
+document.addEventListener('change',async e=>{const id=e.target.dataset?.status;if(id){const x=db.ideas.find(i=>i.id===id),status=e.target.value;if(await put('ideas',[toRow({...x,status})])){x.status=status;toast('진행 상태를 바꾸었습니다.')}else{e.target.value=x.status;toast(FAIL)}}});
 $('#file').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let d;
   try{const raw=JSON.parse(await f.text());if(!raw||!['diary','cases','ideas'].every(k=>Array.isArray(raw[k])))throw 0;d=clean(raw)}catch(_){toast('이 홈페이지의 백업 파일이 아닙니다.');return}
   if(!await ask('백업 파일을 불러올까요?',`하루기록 ${d.diary.length}건, 사례 ${d.cases.length}건, 아이디어 ${d.ideas.length}건을 지금 글에 합칩니다. 같은 글은 백업 내용으로 바뀝니다.`,'불러오기'))return;
-  for(const k in KINDS){const ids=new Set(d[k].map(x=>x.id));db[k]=[...d[k],...db[k].filter(x=>!ids.has(x.id))]}Object.assign(db.memos,d.memos);saved('백업을 불러왔습니다.');refresh()});
-addEventListener('storage',e=>{if(e.key===KEY&&!dlg.open){load();refresh()}});
+  toast(await merge(d)?'백업을 불러왔습니다.':'일부를 불러오지 못했습니다. 다시 시도해 주세요.');refresh()});
 
-load();themeIcon();save();render();
+/* ───── 관리자 로그인 ───── */
+$('#loginForm').addEventListener('submit',async e=>{e.preventDefault();const er=$('#loginErr'),btn=$('.btn:not([type])',e.target);er.hidden=true;btn.disabled=true;
+  let msg='';try{const {error}=await sb.auth.signInWithPassword({email:$('#l-email').value.trim(),password:$('#l-pw').value});
+    if(error)msg=error.code==='invalid_credentials'?'이메일이나 비밀번호가 맞지 않습니다.':'로그인하지 못했습니다. 잠시 뒤 다시 시도해 주세요.';
+    else if(!await checkAdmin()){msg='관리자로 등록되지 않은 계정입니다.';await sb.auth.signOut({scope:'local'})}
+  }catch(_){msg='로그인하지 못했습니다. 인터넷 연결을 확인해 주세요.'}
+  btn.disabled=false;$('#l-pw').value='';if(msg){er.textContent=msg;er.hidden=false;return}
+  $('#login').close();toast('로그인했습니다.');await moveOld()});
+async function setAdmin(v){isAdmin=v;document.documentElement.toggleAttribute('data-admin',v);$('#loginBtn').textContent=v?'로그아웃':'관리자 로그인';
+  if(v)await loadMemos();else db.memos={};refresh()}
+async function checkAdmin(){const {data:{session}}=await sb.auth.getSession();let v=false;
+  if(session){const {data,error}=await sb.rpc('am_i_admin');if(error)throw error;v=data===true}
+  if(v!==isAdmin)await setAdmin(v);return v}
+/* 예전에 이 브라우저에만 저장했던 글을 한 번 옮길지 물어봄 */
+async function moveOld(){const DONE=KEY+'-moved';let d;
+  try{if(localStorage.getItem(DONE))return;d=clean(JSON.parse(localStorage.getItem(KEY)))}catch(_){return}
+  const all=Object.keys(KINDS).flatMap(k=>d[k]),n=all.length,ex=all.filter(x=>x.sample).length;if(!n&&!Object.keys(d.memos).length)return;
+  if(!await ask('이 브라우저의 글을 옮길까요?',`예전에 이 브라우저에 저장한 글 ${n}건${ex?`(예시 ${ex}건 포함)`:''}을 온라인 게시판으로 옮깁니다. 옮긴 글은 방문자도 볼 수 있습니다.`,'옮기기'))return;
+  const ok=await merge(d);if(ok)try{localStorage.setItem(DONE,'1')}catch(_){}
+  toast(ok?'글을 옮겼습니다.':'일부를 옮기지 못했습니다. 다시 로그인하면 이어서 옮길 수 있습니다.');refresh()}
+if(sb)sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'&&isAdmin)setTimeout(()=>setAdmin(false))});
+
+themeIcon();render();
+load().then(async()=>{refresh();if(sb)try{await checkAdmin()}catch(e){console.error(e)}});
 </script>
 </body>
 </html>
