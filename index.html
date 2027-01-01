@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="경상북도교육청 감사관실 김지혜 주무관의 개인 홈페이지">
+<meta name="description" content="김지혜 주무관의 개인 홈페이지">
 <title>김지혜 주무관</title>
 <script>
 /* 화면이 깜빡이지 않도록 저장된 화면 모드를 먼저 적용 */
@@ -89,10 +89,9 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
 .nav .wrap{height:var(--nav);display:flex;align-items:center;gap:var(--s3)}
 .logo{margin-right:auto;text-decoration:none;color:var(--text);line-height:1.3}
 /* "감사합니다" 로고: ㅁ은 점검 체크(監査), ㅎ은 하트(感謝) */
-.logo svg{height:2.8rem;width:auto;margin-bottom:.3rem;stroke-width:10.5}
+.logo svg{height:3.2rem;width:auto;stroke-width:10.5}
 .lg-a{stroke:var(--brand)} .lg-b{stroke:var(--text)}
 .lg-box{fill:var(--brand);stroke:none} .lg-check{stroke:var(--card);stroke-width:9} .lg-heart{fill:var(--red);stroke:none}
-.logo span{display:block;font-size:1.3rem;color:var(--soft)}
 .menu a{display:flex;align-items:center;min-height:4.4rem;padding:0 1.4rem;color:var(--text);text-decoration:none;font-weight:600;border-radius:50px}
 .menu a:hover{color:var(--link)}
 .menu a[aria-current=page]{background:var(--mint);color:var(--on-mint)}
@@ -258,7 +257,7 @@ dialog h2{font-weight:600;color:var(--brand)}
 }
 @media(min-width:1024px){
   :root{--nav:9.9rem;--gutter:4rem}
-  .logo svg{height:3.2rem}
+  .logo svg{height:4rem}
   .hero{grid-template-columns:3fr 2fr;gap:var(--s9);align-items:center;padding-block:var(--s9)}
   .doors{grid-template-columns:repeat(4,1fr)}
   .grid{grid-template-columns:repeat(3,1fr)}
@@ -280,7 +279,7 @@ dialog h2{font-weight:600;color:var(--brand)}
 <a class="skip" href="#main" id="skip">본문으로 건너뛰기</a>
 <header class="nav">
   <div class="wrap">
-    <a class="logo" href="#/"><svg viewBox="4 0 518 110" role="img" aria-label="감사합니다"><g class="lg-a" transform="translate(0 0)"><path d="M12 12H47C47 34 34 48 11 53M73 6V55M73 30H91"/><path class="lg-box" d="M21 65H71a8 8 0 0 1 8 8V102a8 8 0 0 1-8 8H21a8 8 0 0 1-8-8V73a8 8 0 0 1 8-8Z"/><path class="lg-check" d="M32 87L43 98L62 76"/></g><g class="lg-a" transform="translate(104 0)"><path d="M33 12V32C33 60 24 82 7 95M33 40C35 64 44 82 59 94M77 6V104M77 51H95"/></g><g class="lg-b" transform="translate(214 0)"><path d="M25 6H47M9 20H63M77 6V58M77 32H95"/><path class="lg-heart" d="M36 62C23 53 17.5 47.500 17.500 41A9.300 9.300 0 0 1 36 37.800A9.300 9.300 0 0 1 54.500 41C54.500 47.500 49 53 36 62Z"/><path d="M25 72V104H77V72M25 87.500H77"/></g><g class="lg-b" transform="translate(321 0)"><path d="M14 14V84C32 84 46 83 60 80M81 6V104"/></g><g class="lg-b" transform="translate(422 0)"><path d="M55 15H14V84C32 84 45 83 59 80M77 6V104M77 51H95"/></g></svg><span>경상북도교육청 감사관실</span></a>
+    <a class="logo" href="#/"><svg viewBox="4 0 518 110" role="img" aria-label="감사합니다"><g class="lg-a" transform="translate(0 0)"><path d="M12 12H47C47 34 34 48 11 53M73 6V55M73 30H91"/><path class="lg-box" d="M21 65H71a8 8 0 0 1 8 8V102a8 8 0 0 1-8 8H21a8 8 0 0 1-8-8V73a8 8 0 0 1 8-8Z"/><path class="lg-check" d="M32 87L43 98L62 76"/></g><g class="lg-a" transform="translate(104 0)"><path d="M33 12V32C33 60 24 82 7 95M33 40C35 64 44 82 59 94M77 6V104M77 51H95"/></g><g class="lg-b" transform="translate(214 0)"><path d="M25 6H47M9 20H63M77 6V58M77 32H95"/><path class="lg-heart" d="M36 62C23 53 17.5 47.500 17.500 41A9.300 9.300 0 0 1 36 37.800A9.300 9.300 0 0 1 54.500 41C54.500 47.500 49 53 36 62Z"/><path d="M25 72V104H77V72M25 87.500H77"/></g><g class="lg-b" transform="translate(321 0)"><path d="M14 14V84C32 84 46 83 60 80M81 6V104"/></g><g class="lg-b" transform="translate(422 0)"><path d="M55 15H14V84C32 84 45 83 59 80M77 6V104M77 51H95"/></g></svg></a>
     <nav class="menu" id="menu" aria-label="주 메뉴"><ul>
       <li><a href="#/" data-nav="home">홈</a></li>
       <li><a href="#/diary" data-nav="diary">하루기록</a></li>
@@ -449,7 +448,7 @@ function home(){
   const now=new Date(),recent=byDate().slice(0,4),ideas=[...db.ideas].sort((a,b)=>b.star-a.star).slice(0,4);
   const door=(p,t,d,c)=>`<a class="card door" href="#/${p}"><h2>${t}</h2><p>${d}</p><span class="count num">${c}</span></a>`;
   return `<div class="wrap"><section class="hero"><div><p class="soft">${now.getMonth()+1}월 ${now.getDate()}일 ${'일월화수목금토'[now.getDay()]}요일</p>
-    <h1 tabindex="-1">하루를 적고,<br>사례에서 배웁니다</h1><p class="lead">경상북도교육청 감사관실 김지혜 주무관의 업무 기록과 감사 자료를 모아 둔 곳입니다.</p>
+    <h1 tabindex="-1">하루를 적고,<br>사례에서 배웁니다</h1><p class="lead">김지혜 주무관의 업무 기록과 감사 자료를 모아 둔 곳입니다.</p>
     <div class="row"><button class="btn adm" data-act="new" data-kind="diary">오늘 기록 쓰기</button><a class="btn line" href="#/cases">감사 사례 보기</a><a class="btn line" href="#/check">자가 점검하기</a></div></div>
     <div class="card" id="cal">${calHTML()}</div></section>
     <div class="doors">${door('diary','나의 하루기록','날짜별로 남기는 업무와 배움',`${db.diary.length}건`)}${door('cases','감사 사례집','분야별 지적 사례와 예방 방법',`${db.cases.length}건`)}${door('rules','감사 관련 규정','감사안심제, 일상감사, 사전 예방',`${RULES.length}개 주제`)}${door('ideas','아이디어 저장소','떠오른 생각을 실행까지',`${db.ideas.length}건`)}</div></div>
