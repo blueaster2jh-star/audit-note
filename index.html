@@ -94,12 +94,12 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
 .menu a:hover{color:var(--link)}
 .menu a[aria-current=page]{background:var(--mint);color:var(--on-mint)}
 .menu ul{display:flex}
-@media(max-width:767px){
+@media(max-width:839px){
   .menu{display:none;position:absolute;inset:100% 0 auto;background:var(--card);box-shadow:var(--nav-shadow);padding:.8rem var(--gutter) 1.6rem}
   .menu.open{display:block}.menu ul{display:block}
   .menu a{min-height:5.2rem;font-size:1.8rem}
 }
-@media(min-width:768px){.burger{display:none}}
+@media(min-width:840px){.burger{display:none}}
 
 /* ───── 홈 ───── */
 .hero{padding-block:var(--s6) var(--s7);display:grid;gap:var(--s5)}
@@ -201,6 +201,17 @@ details[open] summary::after{transform:rotate(225deg);margin-top:1rem}
 details p{padding:0 var(--s4) var(--s4)}
 .src li{padding:.4rem 0}
 
+/* ───── 자가 점검표 ───── */
+.areas{margin-bottom:var(--s4)}
+.areas .chip{display:inline-flex;align-items:center;color:var(--text);text-decoration:none}
+.areas [aria-current]{background:var(--cta);border-color:var(--cta);color:#fff;font-weight:600}
+.checks,.check-foot{max-width:84rem}
+.checks h2{font-weight:600}
+.checks li+li{border-top:1px solid var(--line)}
+.checks .check{align-items:flex-start;gap:1.4rem;padding:1.4rem 0;font-size:1.7rem;cursor:pointer}
+.checks .check input{flex:none;width:2.4rem;height:2.4rem;margin:.1rem 0 0}
+.check-foot{display:grid;gap:.8rem;margin-top:var(--s4)}
+
 /* ───── 푸터·떠 있는 버튼·대화상자 ───── */
 .foot{background:#1E3932;color:#fff}
 [data-theme=dark] .foot{background:var(--house)}
@@ -257,7 +268,9 @@ dialog h2{font-weight:600;color:var(--brand)}
 :root:not([data-admin]) .adm{display:none!important}
 .cal button:disabled{cursor:default;box-shadow:none}
 .cal button[aria-current=date]:disabled{box-shadow:inset 0 0 0 2px var(--link)}
-@media print{.nav,.fab,.foot,.toast,.tools,.pager,.end-row{display:none!important}body{background:#fff}}
+@media print{.nav,.fab,.foot,.toast,.tools,.pager,.end-row,.areas{display:none!important}body{background:#fff}
+  [data-theme=dark]{--card:#fff;--brand:#006241;--link:#00754A;--mint:#d4e9e2;--on-mint:#1E3932;--text:rgba(0,0,0,.87);--soft:rgba(0,0,0,.62);--line:#e2dfd8;color-scheme:light}
+  .page{padding-block:0;min-height:0}.checks{box-shadow:none;padding:0}}
 </style>
 </head>
 <body>
@@ -269,6 +282,7 @@ dialog h2{font-weight:600;color:var(--brand)}
       <li><a href="#/" data-nav="home">홈</a></li>
       <li><a href="#/diary" data-nav="diary">하루기록</a></li>
       <li><a href="#/cases" data-nav="cases">감사 사례집</a></li>
+      <li><a href="#/check" data-nav="check">자가 점검표</a></li>
       <li><a href="#/rules" data-nav="rules">감사 규정</a></li>
       <li><a href="#/ideas" data-nav="ideas">아이디어</a></li>
     </ul></nav>
@@ -354,6 +368,18 @@ const RULES=[
   src:[['국가법령정보센터, 일상감사 규정(2024. 4. 18. 시행본)',LAW],['서울특별시, 사전컨설팅 안내','https://news.seoul.go.kr/gov/?p=537829'],['행정안전부, 적극행정 제도 소개','https://mois.go.kr/frt/sub/a03/systemIntroduce_2/screen.do']]}
 ];
 
+/* ───── 자가 점검표 (2027. 1. 1. 교행노트 감사 사례의 점검 항목을 참고해 새로 씀) ───── */
+const CHECKS=[
+ {"id": "contract", "name": "계약", "items": ["같은 시기에 할 비슷한 공사, 물품, 용역을 모두 모아 전체 추정가격을 계산했나요?", "나눠서 계약한다면 그 사유와 근거 조항을 문서에 남겼나요?", "견적서에 품목별 또는 공종별 수량과 단가가 적혀 있나요?", "1인 견적 금액을 거래실례가격이나 다른 견적과 비교하고, 비교 자료의 출처와 조사일을 남겼나요?", "최종 계약금액을 그렇게 정한 이유를 계약 서류에 적었나요?"], "src": [["분할 수의계약", "https://ghnote.net/gamsa/c/c001.html"], ["1인 견적가격 검토", "https://ghnote.net/gamsa/c/c021.html"]]},
+ {"id": "work", "name": "공사·하자", "items": ["공사예정금액이 부가가치세를 포함해 1,500만 원 이상이면, 업체가 공사 내용에 맞는 건설업에 등록했는지 계약 전에 확인했나요?", "총공사금액이 2천만 원 이상이면 원가계산서에 산업안전보건관리비를 따로 넣었나요?", "대금을 지급하기 전에 하자보수보증금을 받아야 하는 공사인지 확인했나요?", "공사별 하자담보책임기간의 시작일과 만료일을 하자보수관리부에 적었나요?", "정기 하자검사와 최종검사를 하고, 계약금액이 3천만 원을 넘는 공사는 하자검사조서를 작성했나요?"], "src": [["무등록 업체 계약", "https://ghnote.net/gamsa/c/c005.html"], ["산업안전보건관리비", "https://ghnote.net/gamsa/c/c002.html"], ["하자관리", "https://ghnote.net/gamsa/c/c008.html"]]},
+ {"id": "spend", "name": "지출·카드", "items": ["품의와 지출원인행위 결재가 끝난 뒤에 계약하고 지출했나요?", "납품일이나 준공일과 검수일을 대조해 지출할 회계연도를 확인했나요?", "협의회비를 품의 인원이 아닌 실제 참석 인원으로 나눠 1인당 기준과 비교했나요?", "협의회 참석자 명단을 그날의 근무상황과 대조했나요?", "법인카드 포인트를 1년에 한 번 이상 세입으로 처리하고 입금을 확인했나요?"], "src": [["소급 처리와 회계연도", "https://ghnote.net/gamsa/a/a004.html"], ["업무추진비", "https://ghnote.net/gamsa/a/a001.html"], ["카드 포인트", "https://ghnote.net/gamsa/a/a006.html"]]},
+ {"id": "travel", "name": "출장 여비", "items": ["출장 명령의 시작과 종료 시각으로 4시간 이상인지 판단했나요?", "공용차량이나 임차차량을 이용한 출장은 여비를 감액했나요?", "왕복 2km 이내의 가까운 출장은 실제 쓴 비용으로 지급했나요?", "같은 날 관내 출장이 두 번 이상이면 합산해서 1일 상한과 비교했나요?", "다른 기관에서 여비나 강사료를 받은 출장인지 확인했나요?"], "src": [["출장 여비", "https://ghnote.net/gamsa/a/a002.html"]]},
+ {"id": "overtime", "name": "초과근무", "items": ["초과근무를 한 날에 하루 전체 휴가, 공가, 당직휴무가 겹치지 않나요?", "개인 용무로 자리를 비운 시간을 인정 시간에서 뺐나요?", "명령한 사유와 실제로 한 일을 기록으로 확인할 수 있나요?", "조퇴한 날의 초과근무는 복무 승인 시각과 출퇴근 기록을 대조했나요?", "복직이나 퇴직한 달의 정액분을 실제 근무일수에 맞게 계산했나요?"], "src": [["초과근무수당", "https://ghnote.net/gamsa/s/s001.html"]]},
+ {"id": "leave", "name": "복무·휴가", "items": ["건강검진 공가를 쓴 날과 실제 검진일이 같은지 실시확인서로 확인했나요?", "육아시간이나 모성보호시간을 쓴 날, 하루 최소 근무시간을 채웠나요?", "같은 시간에 육아시간과 병가, 연가 등이 겹쳐 승인되지 않았나요?", "병가는 진단서의 요양기간과 신청 기간이 맞는지 대조했나요?", "바로잡은 복무 내용을 연가 일수와 연가보상비에 반영했나요?"], "src": [["공가", "https://ghnote.net/gamsa/b/b004.html"], ["육아시간·모성보호시간", "https://ghnote.net/gamsa/b/b001.html"], ["병가", "https://ghnote.net/gamsa/b/b003.html"]]},
+ {"id": "allowance", "name": "강사·위원 수당", "items": ["강사나 위원의 현재 소속을 확인해 수당을 줄 수 있는 사람인지 판단했나요?", "법령이나 조례에 근거한 위원회인지, 단순 심사나 협의회인지 구분했나요?", "지급하려는 수당과 단가가 해당 연도 지침에 있나요?", "초과 수당은 회의록의 시작과 종료 시각으로 계산했나요?", "공무원 등의 외부강의 사례금이 청탁금지법 상한을 넘지 않나요?"], "src": [["강사·위원 수당", "https://ghnote.net/gamsa/a/a029.html"]]},
+ {"id": "severance", "name": "기간제 퇴직금", "items": ["같은 학교에서 이어진 계약의 시작일과 종료일을 모두 확인해 근무기간을 계산했나요?", "퇴직일이 속한 회계연도의 예산으로 지출했나요?", "퇴직 전 3개월의 총일수와 그 기간의 임금을 빠짐없이 반영했나요?", "퇴직일부터 14일 안에 지급하도록 일정을 잡았나요?", "지급하고 남은 적립금을 정산하고, 관리대장과 통장 잔액을 대조했나요?"], "src": [["기간제교원 퇴직금", "https://ghnote.net/gamsa/e/e008.html"]]}
+];
+
 /* ───── 저장 ───── */
 let db={diary:[],cases:[],ideas:[],memos:{}},state='loading',isAdmin=false;
 function clean(raw){
@@ -421,7 +447,7 @@ function home(){
   const door=(p,t,d,c)=>`<a class="card door" href="#/${p}"><h2>${t}</h2><p>${d}</p><span class="count num">${c}</span></a>`;
   return `<div class="wrap"><section class="hero"><div><p class="soft">${now.getMonth()+1}월 ${now.getDate()}일 ${'일월화수목금토'[now.getDay()]}요일</p>
     <h1 tabindex="-1">하루를 적고,<br>사례에서 배웁니다</h1><p class="lead">경상북도교육청 감사관실 김지혜 주무관의 업무 기록과 감사 자료를 모아 둔 곳입니다.</p>
-    <div class="row"><button class="btn adm" data-act="new" data-kind="diary">오늘 기록 쓰기</button><a class="btn line" href="#/cases">감사 사례 보기</a></div></div>
+    <div class="row"><button class="btn adm" data-act="new" data-kind="diary">오늘 기록 쓰기</button><a class="btn line" href="#/cases">감사 사례 보기</a><a class="btn line" href="#/check">자가 점검하기</a></div></div>
     <div class="card" id="cal">${calHTML()}</div></section>
     <div class="doors">${door('diary','나의 하루기록','날짜별로 남기는 업무와 배움',`${db.diary.length}건`)}${door('cases','감사 사례집','분야별 지적 사례와 예방 방법',`${db.cases.length}건`)}${door('rules','감사 관련 규정','감사안심제, 일상감사, 사전 예방',`${RULES.length}개 주제`)}${door('ideas','아이디어 저장소','떠오른 생각을 실행까지',`${db.ideas.length}건`)}</div></div>
   <section class="band"><div class="wrap"><div><h2>지적보다 예방이 먼저인 감사</h2><p style="margin:1.6rem 0 2.4rem">자주 찾는 제도의 대상과 절차, 근거를 정리했습니다.</p><a class="btn invert" href="#/rules">규정 모두 보기</a></div>
@@ -466,6 +492,7 @@ function rules(id){const r=RULES.find(x=>x.id===id)||RULES[0];
     <section><h2 style="margin-bottom:.8rem">${r.name}</h2><p class="lead">${r.lead}</p></section>
     <section><h3>한눈에 보기</h3><dl class="facts">${r.facts.map(f=>`<div><dt style="white-space:pre-line">${f[0]}</dt><dd style="white-space:pre-line">${f[1]}</dd></div>`).join('')}</dl></section>
     ${r.steps?`<section><h3>${r.stepsTitle||'진행 순서'}</h3><ol class="steps">${r.steps.map(s=>`<li><div><b>${s[0]}</b><p>${s[1]}</p></div></li>`).join('')}</ol></section>`:''}
+    ${r.id==='jayul'?'<section><h3>바로 점검해 보기</h3><p style="margin-bottom:1.6rem">자주 지적되는 분야를 골라 하나씩 확인해 보세요.</p><a class="btn line" href="#/check">자가 점검표 열기</a></section>':''}
     <section><h3>자주 묻는 질문</h3>${r.faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</section></div>
    <div class="side"><section class="note"><h3 style="color:inherit;margin-bottom:.4rem">확인이 필요해요</h3><p>${isAdmin?r.note:r.note.replace(" 내부 운영 계획을 확인한 뒤 아래 메모에 채워 주세요.","")}</p></section>
     <section class="adm"><label for="memo">내 메모 (관리자만 보임)</label><textarea id="memo" rows="7" aria-describedby="memoHint">${esc(db.memos[r.id])}</textarea><p class="soft small" id="memoHint" style="margin:.4rem 0 .8rem">바뀐 기준이나 내부 지침을 적어 두세요.</p><button class="btn line" data-act="memo" data-v="${r.id}">메모 저장</button></section>
@@ -480,12 +507,27 @@ function ideasList(){const s=st.ideas,q=s.q.trim().toLowerCase();
   return `<p class="soft small num" style="margin-bottom:.8rem" role="status">${all.length}건</p><div class="grid">${all.map(i=>`<article class="card idea"><div class="top"><span class="row">${sampleBadge(i)}<span class="soft small">${i.tags.map(t=>'#'+esc(t)).join(' ')}</span></span>${isAdmin?`<button class="icon star" data-act="star" data-id="${esc(i.id)}" aria-pressed="${i.star}" aria-label="${esc(i.title)} 중요 표시"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.700 5.700 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.8z"/></svg></button>`:i.star?'<span class="badge">중요</span>':''}</div>
    <h2>${esc(i.title)}</h2><p>${esc(i.body)}</p><div class="end">${isAdmin?`<select data-status="${esc(i.id)}" aria-label="${esc(i.title)} 진행 상태">${STATUS.map(x=>`<option ${x===i.status?'selected':''}>${x}</option>`).join('')}</select><button class="btn line" data-act="edit" data-kind="ideas" data-id="${esc(i.id)}">수정<span class="sr">: ${esc(i.title)}</span></button>`:`<span class="badge">${esc(i.status)}</span>`}</div></article>`).join('')}</div>`}
 
+/* 점검 표시는 이 브라우저에만 저장 */
+const CHECK_KEY='jh-check';
+let ticks={};try{const t=JSON.parse(localStorage.getItem(CHECK_KEY));if(t&&typeof t==='object')ticks=t}catch(e){}
+const saveTicks=()=>{try{localStorage.setItem(CHECK_KEY,JSON.stringify(ticks))}catch(e){}};
+const tickCount=c=>c.items.filter((_,i)=>ticks[c.id+'-'+i]).length;
+const tickText=c=>`${c.items.length}개 중 ${tickCount(c)}개 확인`;
+function check(id){const c=CHECKS.find(x=>x.id===id)||CHECKS[0];
+  return `<div class="wrap page">${pageHead('자가 점검표','감사에서 자주 지적되는 내용을 질문으로 바꾸었습니다. 표시한 내용은 지금 쓰는 브라우저에만 저장됩니다.')}
+  <nav class="row areas" aria-label="점검 분야">${CHECKS.map(x=>`<a class="chip" href="#/check/${x.id}" ${x===c?'aria-current="true"':''}>${x.name}</a>`).join('')}</nav>
+  <section class="card checks" aria-labelledby="checkT"><div class="sec-head"><h2 id="checkT">${c.name}</h2><span class="soft num" id="checkN" role="status">${tickText(c)}</span></div>
+   <ul>${c.items.map((t,i)=>`<li><label class="check"><input type="checkbox" data-tick="${c.id}-${i}" ${ticks[c.id+'-'+i]?'checked':''}><span>${t}</span></label></li>`).join('')}</ul>
+   <div class="end-row"><button class="btn line" data-act="tickClear" data-v="${c.id}">표시 지우기</button><button class="btn" data-act="print">인쇄하기</button></div></section>
+  <div class="check-foot"><p class="soft">금액과 기한은 기관, 신분, 연도에 따라 다를 수 있습니다. 실제 업무에는 해당 연도 지침과 법령 원문을 확인하세요.</p>
+   <p class="soft small">참고: 교행노트 감사 사례 ${c.src.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}<span class="sr"> (새 창)</span></a>`).join(', ')}</p></div></div>`}
+
 /* ───── 이동 ───── */
 let first=true,route=['home'];
 function parse(){return location.hash.replace(/^#\/?/,'').split('/').map(x=>{try{return decodeURIComponent(x)}catch(e){return x}})}
 function render(focus){
   const [p,id]=route=parse();
-  const views={diary:()=>id?diaryOne(id):diary(),cases:()=>id?caseOne(id):cases(),rules:()=>rules(id),ideas};
+  const views={diary:()=>id?diaryOne(id):diary(),cases:()=>id?caseOne(id):cases(),rules:()=>rules(id),check:()=>check(id),ideas};
   const key=views[p]?p:'home';
   main.innerHTML=(views[p]||home)();
   document.querySelectorAll('[data-nav]').forEach(a=>a.dataset.nav===key?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
@@ -571,6 +613,8 @@ const acts={
   async tab(b){const to=b.dataset.v;if(!await keepMemo())return;history.replaceState(null,'','#/rules/'+to);render();$('#tab-'+to).focus({preventScroll:true})},
   memo(b){return saveMemo(b.dataset.v,$('#memo').value)},
   export(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.download='홈페이지백업_'+iso(new Date())+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('백업 파일을 만들었습니다.')},
+  print(){window.print()},
+  tickClear(b){const c=CHECKS.find(x=>x.id===b.dataset.v);c.items.forEach((_,i)=>delete ticks[c.id+'-'+i]);saveTicks();document.querySelectorAll('[data-tick]').forEach(x=>x.checked=false);$('#checkN').textContent=tickText(c)},
   import(){$('#file').click()},
   async clearSamples(){if(!await ask('예시 글을 모두 지울까요?','"예시" 표시가 있는 글만 지웁니다. 직접 쓴 글은 그대로 둡니다.','예시 지우기'))return;let ok=true;for(const k in KINDS){const ids=db[k].filter(x=>x.sample).map(x=>x.id);if(await drop(k,ids))db[k]=db[k].filter(x=>!x.sample);else ok=false}toast(ok?'예시 글을 지웠습니다.':'일부를 지우지 못했습니다. 다시 시도해 주세요.');refresh()},
   async login(){if(isAdmin){if(!await ask('로그아웃할까요?','글을 쓰려면 다시 로그인해야 합니다.','로그아웃'))return;await keepMemo();await sb.auth.signOut({scope:'local'});toast('로그아웃했습니다.');return}
@@ -589,6 +633,7 @@ document.addEventListener('keydown',e=>{
 });
 document.addEventListener('input',e=>{const k=e.target.dataset?.search;if(k){st[k].q=e.target.value;if(k==='diary')st.diary.page=1;setList({diary:diaryList,cases:casesList,ideas:ideasList}[k])}});
 document.addEventListener('focusout',e=>{if(e.target.id==='memo')keepMemo()});
+document.addEventListener('change',e=>{const k=e.target.dataset?.tick;if(!k)return;if(e.target.checked)ticks[k]=1;else delete ticks[k];saveTicks();$('#checkN').textContent=tickText(CHECKS.find(c=>k.startsWith(c.id+'-')))});
 document.addEventListener('change',async e=>{const id=e.target.dataset?.status;if(id){const x=db.ideas.find(i=>i.id===id),status=e.target.value;if(await put('ideas',[toRow({...x,status})])){x.status=status;toast('진행 상태를 바꾸었습니다.')}else{e.target.value=x.status;toast(FAIL)}}});
 $('#file').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let d;
   try{const raw=JSON.parse(await f.text());if(!raw||!['diary','cases','ideas'].every(k=>Array.isArray(raw[k])))throw 0;d=clean(raw)}catch(_){toast('이 홈페이지의 백업 파일이 아닙니다.');return}
