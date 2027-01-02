@@ -31,6 +31,7 @@ create table public.cases (
   id text primary key check (length(id) between 1 and 100),
   created_at timestamptz not null default now(),
   field text not null check (field in ('인사·복무','회계·계약','급여','시설','학사','기타')),
+  kind text not null default '지적 사례' check (kind in ('지적 사례','사전컨설팅','행정심판 재결','판례')),
   title text not null check (length(title) between 1 and 200),
   finding text not null default '',
   basis text not null default '',

@@ -331,6 +331,7 @@ const KEY='jh-home-v1';
 /* ───── 선택 항목 ───── */
 const DIARY_CATS=['업무','배움','생각','일상'];
 const FIELDS=['인사·복무','회계·계약','급여','시설','학사','기타'];
+const CASE_KINDS=['지적 사례','사전컨설팅','행정심판 재결','판례'];
 const STATUS=['구상','검토','실행'];
 const KINDS={
   diary:{name:'하루기록',page:'diary'},
@@ -390,7 +391,7 @@ function clean(raw){
   const memos={}; if(raw.memos&&typeof raw.memos==='object') for(const r of RULES) if(raw.memos[r.id]) memos[r.id]=s(raw.memos[r.id]);
   return {
     diary:A(raw.diary).map(x=>({id:s(x.id)||uid(),at:s(x.at),date:/^\d{4}-\d\d-\d\d$/.test(x.date)?x.date:iso(new Date()),cat:pick(x.cat,DIARY_CATS,'업무'),title:s(x.title),body:s(x.body),sample:!!x.sample})),
-    cases:A(raw.cases).map(x=>({id:s(x.id)||uid(),at:s(x.at),title:s(x.title),field:pick(x.field,FIELDS,'기타'),finding:s(x.finding),basis:s(x.basis),action:s(x.action),prevent:s(x.prevent),sample:!!x.sample})),
+    cases:A(raw.cases).map(x=>({id:s(x.id)||uid(),at:s(x.at),title:s(x.title),field:pick(x.field,FIELDS,'기타'),kind:pick(x.kind,CASE_KINDS,CASE_KINDS[0]),finding:s(x.finding),basis:s(x.basis),action:s(x.action),prevent:s(x.prevent),sample:!!x.sample})),
     ideas:A(raw.ideas).map(x=>({id:s(x.id)||uid(),at:s(x.at),title:s(x.title),body:s(x.body),tags:(Array.isArray(x.tags)?x.tags:[]).map(s).filter(Boolean),status:pick(x.status,STATUS,'구상'),star:!!x.star,sample:!!x.sample})),
     memos};
 }
@@ -477,15 +478,17 @@ const missing=p=>`<div class="wrap page"><h1 tabindex="-1">${none('글을 찾을
 function diaryOne(id){const d=db.diary.find(x=>x.id===id);if(!d)return missing('diary');
   return `<div class="wrap page"><a class="back" href="#/diary">‹ 하루기록 목록</a><article class="card article"><div class="row"><span class="badge">${esc(d.cat)}</span>${sampleBadge(d)}<time class="soft num" datetime="${d.date}">${dot(d.date)}</time></div><h1 tabindex="-1">${esc(d.title)}</h1><div class="body">${esc(d.body)}</div>${itemActs('diary',d.id)}</article></div>`}
 
-function cases(){return `<div class="wrap page">${pageHead('감사 사례집','무엇이 문제였는지보다 어떻게 막을 수 있는지를 먼저 봅니다. "예시" 표시가 있는 글은 실제 사건이 아닌 가상 사례입니다.','cases','사례 추가')}
+function cases(){return `<div class="wrap page">${pageHead('감사 사례집','무엇이 문제였는지보다 어떻게 막을 수 있는지를 먼저 봅니다. 사전컨설팅, 행정심판 재결, 판례는 감사 지적이 아니라 관련 판단을 정리한 참고 자료입니다. "예시" 표시가 있는 글은 실제 사건이 아닌 가상 사례입니다.','cases','사례 추가')}
   <div class="tools">${searchBox('cases','사례에서 찾기')}<div class="row chips" role="group" aria-label="분야" id="chips">${chips(['전체',...FIELDS],st.cases.field,'cField')}</div></div><div id="list">${casesList()}</div></div>`}
+const isFinding=c=>c.kind===CASE_KINDS[0];
+const kindBadge=c=>isFinding(c)?'':`<span class="badge sample">${esc(c.kind)}</span>`;
 function casesList(){const s=st.cases,q=s.q.trim().toLowerCase();
-  const all=db.cases.filter(c=>(s.field==='전체'||c.field===s.field)&&(!q||[c.title,c.finding,c.basis,c.action,c.prevent].join(' ').toLowerCase().includes(q)));
+  const all=db.cases.filter(c=>(s.field==='전체'||c.field===s.field)&&(!q||[c.kind,c.title,c.finding,c.basis,c.action,c.prevent].join(' ').toLowerCase().includes(q)));
   if(!all.length)return `<div class="board empty"><p>${db.cases.length?'조건에 맞는 사례가 없습니다.':none('아직 사례가 없습니다.')}</p></div>`;
-  return `<p class="soft small num" style="margin-bottom:.8rem" role="status">${all.length}건</p><div class="grid">${all.map(c=>`<a class="card case" href="#/cases/${encodeURIComponent(c.id)}"><span class="row"><span class="badge">${esc(c.field)}</span>${sampleBadge(c)}</span><h2>${esc(c.title)}</h2><p>${esc(c.finding)}</p></a>`).join('')}</div>`}
+  return `<p class="soft small num" style="margin-bottom:.8rem" role="status">${all.length}건</p><div class="grid">${all.map(c=>`<a class="card case" href="#/cases/${encodeURIComponent(c.id)}"><span class="row"><span class="badge">${esc(c.field)}</span>${kindBadge(c)}${sampleBadge(c)}</span><h2>${esc(c.title)}</h2><p>${esc(c.finding)}</p></a>`).join('')}</div>`}
 function caseOne(id){const c=db.cases.find(x=>x.id===id);if(!c)return missing('cases');
   const part=(t,v,k='')=>v?`<div class="${k}"><dt>${t}</dt><dd>${esc(v)}</dd></div>`:'';
-  return `<div class="wrap page"><a class="back" href="#/cases">‹ 사례집 목록</a><article class="card article"><div class="row"><span class="badge">${esc(c.field)}</span>${c.sample?'<span class="badge sample">예시(가상 사례)</span>':''}</div><h1 tabindex="-1">${esc(c.title)}</h1><dl class="parts">${part('지적 내용',c.finding)}${part('예방 방법',c.prevent,'prevent')}${part('관련 근거',c.basis)}${part('처분',c.action)}</dl>${itemActs('cases',c.id)}</article></div>`}
+  return `<div class="wrap page"><a class="back" href="#/cases">‹ 사례집 목록</a><article class="card article"><div class="row"><span class="badge">${esc(c.field)}</span>${kindBadge(c)}${c.sample?'<span class="badge sample">예시(가상 사례)</span>':''}</div><h1 tabindex="-1">${esc(c.title)}</h1><dl class="parts">${isFinding(c)?part('지적 내용',c.finding):part('내용',c.finding)+part('결론',c.action)}${part('예방 방법',c.prevent,'prevent')}${part('관련 근거',c.basis)}${isFinding(c)?part('처분',c.action):''}</dl>${itemActs('cases',c.id)}</article></div>`}
 
 function rules(id){const r=RULES.find(x=>x.id===id)||RULES[0];
   return `<div class="wrap page">${pageHead('감사 관련 규정','2026년 12월 30일에 공개 자료로 확인한 요약입니다. 실제 업무에는 원문을 확인하세요.')}
@@ -555,7 +558,7 @@ const sel=(n,l,v,list)=>`<div><label for="f-${n}">${l}</label><select id="f-${n}
 function fieldsHTML(k,x){
   const title=`<div><label for="f-title">제목 (필수)</label><input id="f-title" name="title" value="${esc(x.title)}" required maxlength="120" aria-describedby="titleErr"><p class="err" id="titleErr" hidden>제목을 입력해 주세요.</p></div>`;
   if(k==='diary')return `<div class="two">${inp('date','날짜',x.date||iso(new Date()),'type="date"')}${sel('cat','분류',x.cat||'업무',DIARY_CATS)}</div>${title}${area('body','내용',x.body,9)}`;
-  if(k==='cases')return sel('field','분야',x.field||FIELDS[1],FIELDS)+title+area('finding','지적 내용',x.finding)+area('prevent','예방 방법',x.prevent)+area('basis','관련 근거',x.basis,2)+inp('action','처분',x.action)+'<p class="soft small">학교와 사람을 알아볼 수 있는 정보는 빼고 적어 주세요.</p>';
+  if(k==='cases')return `<div class="two">${sel('field','분야',x.field||FIELDS[1],FIELDS)}${sel('kind','자료 종류',x.kind||CASE_KINDS[0],CASE_KINDS).replaceAll('f-kind','f-caseKind')}</div>`+title+area('finding','지적 내용',x.finding)+area('prevent','예방 방법',x.prevent)+area('basis','관련 근거',x.basis,2)+inp('action','처분 또는 결론',x.action)+'<p class="soft small">학교와 사람을 알아볼 수 있는 정보는 빼고 적어 주세요.</p>';
   return title+area('body','내용',x.body,6)+`<div class="two">${inp('tags','태그 (쉼표로 구분)',(x.tags||[]).join(', '))}${sel('status','진행 상태',x.status||'구상',STATUS)}</div><label class="check"><input type="checkbox" name="star" ${x.star?'checked':''}>중요 표시</label>`;
 }
 function openEd(kind,item,preset={}){
